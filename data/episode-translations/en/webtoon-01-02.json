@@ -1,0 +1,3246 @@
+{
+  "sourceHash": "fc4e9377a00782995f507bd4509e8ad43d33fde57a445cdfd0ae770f004613d3",
+  "result": {
+    "width": 750,
+    "height": 29071,
+    "regions": [
+      {
+        "id": "r1",
+        "kind": "speech",
+        "source": "아하하!! 아니 내 말은 그게 아니구~",
+        "target": "Hahaha! No, that's not what I meant!",
+        "box": {
+          "x": 542,
+          "y": 1698,
+          "width": 146,
+          "height": 96
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r2",
+        "kind": "speech",
+        "source": "뭐래~ 나한텐 그렇게 들렸구만ㅋㅋ",
+        "target": "Oh, come on! That's how it sounded to me, haha.",
+        "box": {
+          "x": 254,
+          "y": 2342,
+          "width": 152,
+          "height": 94
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r3",
+        "kind": "speech",
+        "source": "씨X 존X 팔자 좋네",
+        "target": "F*ck. Must be f*cking nice.",
+        "box": {
+          "x": 456,
+          "y": 2740,
+          "width": 175,
+          "height": 71
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r4",
+        "kind": "speech",
+        "source": "부모 잘~만나서",
+        "target": "Born to the right parents...",
+        "box": {
+          "x": 481,
+          "y": 3359,
+          "width": 127,
+          "height": 68
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r7",
+        "kind": "speech",
+        "source": "살맛 나겠다 X발것들",
+        "target": "Easy life, you f*ckers.",
+        "box": {
+          "x": 530,
+          "y": 3964,
+          "width": 152,
+          "height": 72
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r8",
+        "kind": "speech",
+        "source": "퉤",
+        "target": "Ptoo!",
+        "box": {
+          "x": 244,
+          "y": 5109,
+          "width": 30,
+          "height": 34
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r10",
+        "kind": "speech",
+        "source": "음...",
+        "target": "Hmm...",
+        "box": {
+          "x": 448,
+          "y": 6628,
+          "width": 54,
+          "height": 36
+        },
+        "reason": ""
+      },
+      {
+        "id": "form-entry",
+        "source": "지원구분 신입 경력",
+        "target": "Entry / Experienced",
+        "box": {
+          "x": 319,
+          "y": 6751,
+          "width": 125,
+          "height": 53
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              41
+            ],
+            [
+              119,
+              1
+            ],
+            [
+              123,
+              12
+            ],
+            [
+              6,
+              53
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 21,
+            "width": 124,
+            "height": 12
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-pay",
+        "source": "희망연봉 / 만원",
+        "target": "Desired salary (KRW)",
+        "box": {
+          "x": 325,
+          "y": 6774,
+          "width": 126,
+          "height": 53
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              2,
+              41
+            ],
+            [
+              120,
+              0
+            ],
+            [
+              124,
+              12
+            ],
+            [
+              6,
+              53
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 20,
+            "width": 125,
+            "height": 12
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-job",
+        "source": "지원부문",
+        "target": "Position",
+        "box": {
+          "x": 323,
+          "y": 6787,
+          "width": 55,
+          "height": 29
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              17
+            ],
+            [
+              51,
+              0
+            ],
+            [
+              54,
+              11
+            ],
+            [
+              4,
+              29
+            ]
+          ],
+          "text": {
+            "x": 1,
+            "y": 8,
+            "width": 53,
+            "height": 12
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "resume-heading",
+        "kind": "label",
+        "source": "이력서",
+        "target": "Résumé",
+        "box": {
+          "x": 130,
+          "y": 6810,
+          "width": 145,
+          "height": 75
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              9,
+              41
+            ],
+            [
+              120,
+              5
+            ],
+            [
+              138,
+              32
+            ],
+            [
+              17,
+              71
+            ]
+          ],
+          "text": {
+            "x": 12,
+            "y": 12,
+            "width": 116,
+            "height": 51
+          }
+        }
+      },
+      {
+        "id": "form-birthday",
+        "source": "생년월일",
+        "target": "Born",
+        "box": {
+          "x": 354,
+          "y": 6816,
+          "width": 43,
+          "height": 28
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              14
+            ],
+            [
+              37,
+              1
+            ],
+            [
+              42,
+              15
+            ],
+            [
+              5,
+              28
+            ]
+          ],
+          "text": {
+            "x": 2,
+            "y": 7,
+            "width": 38,
+            "height": 15
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-korean-name",
+        "source": "(한글) 최보윤",
+        "target": "Choi Bo-yun",
+        "box": {
+          "x": 239,
+          "y": 6830,
+          "width": 114,
+          "height": 53
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              37
+            ],
+            [
+              108,
+              0
+            ],
+            [
+              113,
+              16
+            ],
+            [
+              6,
+              52
+            ]
+          ],
+          "text": {
+            "x": 1,
+            "y": 18,
+            "width": 112,
+            "height": 16
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-mobile",
+        "source": "휴대폰",
+        "target": "Mobile",
+        "box": {
+          "x": 363,
+          "y": 6837,
+          "width": 42,
+          "height": 29
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              13
+            ],
+            [
+              37,
+              0
+            ],
+            [
+              42,
+              15
+            ],
+            [
+              5,
+              28
+            ]
+          ],
+          "text": {
+            "x": 2,
+            "y": 6,
+            "width": 38,
+            "height": 15
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-roman-name",
+        "source": "(영문) Choi Boyun",
+        "target": "Choi Boyun",
+        "box": {
+          "x": 248,
+          "y": 6848,
+          "width": 116,
+          "height": 54
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              38
+            ],
+            [
+              109,
+              0
+            ],
+            [
+              115,
+              16
+            ],
+            [
+              6,
+              53
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 19,
+            "width": 114,
+            "height": 16
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-email",
+        "source": "이메일",
+        "target": "Email",
+        "box": {
+          "x": 378,
+          "y": 6853,
+          "width": 48,
+          "height": 54
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              11
+            ],
+            [
+              33,
+              0
+            ],
+            [
+              48,
+              43
+            ],
+            [
+              16,
+              54
+            ]
+          ],
+          "text": {
+            "x": 7,
+            "y": 5,
+            "width": 33,
+            "height": 45
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-name",
+        "source": "성명",
+        "target": "Name",
+        "box": {
+          "x": 205,
+          "y": 6868,
+          "width": 44,
+          "height": 45
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              11
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              43,
+              33
+            ],
+            [
+              12,
+              44
+            ]
+          ],
+          "text": {
+            "x": 5,
+            "y": 5,
+            "width": 33,
+            "height": 34
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-score",
+        "source": "성적",
+        "target": "Grade",
+        "box": {
+          "x": 477,
+          "y": 6882,
+          "width": 40,
+          "height": 24
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              12
+            ],
+            [
+              35,
+              0
+            ],
+            [
+              40,
+              12
+            ],
+            [
+              5,
+              24
+            ]
+          ],
+          "text": {
+            "x": 2,
+            "y": 6,
+            "width": 36,
+            "height": 12
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-location",
+        "source": "소재지",
+        "target": "Area",
+        "box": {
+          "x": 436,
+          "y": 6895,
+          "width": 41,
+          "height": 25
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              12
+            ],
+            [
+              36,
+              0
+            ],
+            [
+              40,
+              12
+            ],
+            [
+              5,
+              24
+            ]
+          ],
+          "text": {
+            "x": 2,
+            "y": 6,
+            "width": 37,
+            "height": 12
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-address",
+        "source": "현주소",
+        "target": "Address",
+        "box": {
+          "x": 226,
+          "y": 6905,
+          "width": 46,
+          "height": 52
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              11
+            ],
+            [
+              32,
+              0
+            ],
+            [
+              46,
+              41
+            ],
+            [
+              15,
+              52
+            ]
+          ],
+          "text": {
+            "x": 7,
+            "y": 4,
+            "width": 32,
+            "height": 42
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-complete",
+        "source": "졸업여부",
+        "target": "Grad.",
+        "box": {
+          "x": 401,
+          "y": 6908,
+          "width": 36,
+          "height": 23
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              11
+            ],
+            [
+              31,
+              1
+            ],
+            [
+              35,
+              12
+            ],
+            [
+              4,
+              23
+            ]
+          ],
+          "text": {
+            "x": 2,
+            "y": 6,
+            "width": 32,
+            "height": 12
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-major",
+        "source": "전공",
+        "target": "Major",
+        "box": {
+          "x": 344,
+          "y": 6919,
+          "width": 56,
+          "height": 30
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              18
+            ],
+            [
+              52,
+              0
+            ],
+            [
+              56,
+              12
+            ],
+            [
+              5,
+              30
+            ]
+          ],
+          "text": {
+            "x": 1,
+            "y": 9,
+            "width": 54,
+            "height": 12
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-school",
+        "source": "학교명",
+        "target": "School",
+        "box": {
+          "x": 251,
+          "y": 6938,
+          "width": 92,
+          "height": 42
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              30
+            ],
+            [
+              87,
+              1
+            ],
+            [
+              91,
+              12
+            ],
+            [
+              5,
+              41
+            ]
+          ],
+          "text": {
+            "x": 1,
+            "y": 15,
+            "width": 90,
+            "height": 12
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-left",
+        "source": "퇴사사유",
+        "target": "Left",
+        "box": {
+          "x": 497,
+          "y": 6944,
+          "width": 51,
+          "height": 30
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              17
+            ],
+            [
+              46,
+              1
+            ],
+            [
+              50,
+              13
+            ],
+            [
+              4,
+              29
+            ]
+          ],
+          "text": {
+            "x": 1,
+            "y": 8,
+            "width": 48,
+            "height": 13
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-duties",
+        "source": "담당업무",
+        "target": "Duties",
+        "box": {
+          "x": 431,
+          "y": 6960,
+          "width": 64,
+          "height": 34
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              21
+            ],
+            [
+              59,
+              1
+            ],
+            [
+              64,
+              13
+            ],
+            [
+              5,
+              33
+            ]
+          ],
+          "text": {
+            "x": 1,
+            "y": 10,
+            "width": 62,
+            "height": 13
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-graduated",
+        "source": "졸업일",
+        "target": "Date",
+        "box": {
+          "x": 200,
+          "y": 6968,
+          "width": 48,
+          "height": 28
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              16
+            ],
+            [
+              44,
+              1
+            ],
+            [
+              48,
+              13
+            ],
+            [
+              4,
+              27
+            ]
+          ],
+          "text": {
+            "x": 1,
+            "y": 8,
+            "width": 45,
+            "height": 12
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-post",
+        "source": "직위",
+        "target": "Role",
+        "box": {
+          "x": 393,
+          "y": 6983,
+          "width": 37,
+          "height": 22
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              12
+            ],
+            [
+              33,
+              1
+            ],
+            [
+              36,
+              10
+            ],
+            [
+              4,
+              22
+            ]
+          ],
+          "text": {
+            "x": 1,
+            "y": 5,
+            "width": 34,
+            "height": 12
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-employer",
+        "source": "회사명",
+        "target": "Employer",
+        "box": {
+          "x": 330,
+          "y": 6994,
+          "width": 61,
+          "height": 32
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              19
+            ],
+            [
+              56,
+              0
+            ],
+            [
+              60,
+              12
+            ],
+            [
+              5,
+              31
+            ]
+          ],
+          "text": {
+            "x": 1,
+            "y": 10,
+            "width": 58,
+            "height": 12
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "form-work-period",
+        "source": "근무기간",
+        "target": "Dates",
+        "box": {
+          "x": 228,
+          "y": 7014,
+          "width": 102,
+          "height": 46
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              34
+            ],
+            [
+              97,
+              1
+            ],
+            [
+              101,
+              13
+            ],
+            [
+              5,
+              46
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 17,
+            "width": 101,
+            "height": 12
+          },
+          "angle": -0.3316125578789226
+        }
+      },
+      {
+        "id": "r11",
+        "kind": "speech",
+        "source": "주방알바 경력은 없네요?",
+        "target": "You haven't worked in a kitchen before?",
+        "box": {
+          "x": 238,
+          "y": 7136,
+          "width": 188,
+          "height": 69
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r12",
+        "kind": "speech",
+        "source": "...예..",
+        "target": "...No...",
+        "box": {
+          "x": 372,
+          "y": 7406,
+          "width": 68,
+          "height": 36
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r13",
+        "kind": "speech",
+        "source": "흠..",
+        "target": "Hmm...",
+        "box": {
+          "x": 148,
+          "y": 8226,
+          "width": 70,
+          "height": 32
+        },
+        "reason": ""
+      },
+      {
+        "id": "r14",
+        "kind": "sfx",
+        "source": "꼼지락",
+        "target": "fidget",
+        "box": {
+          "x": 404,
+          "y": 9546,
+          "width": 134,
+          "height": 75
+        },
+        "reason": "확대 문맥으로 초안을 수정했어요 (긁적 / scratch)."
+      },
+      {
+        "id": "r16",
+        "kind": "sfx",
+        "source": "꼼지락",
+        "target": "fidget",
+        "box": {
+          "x": 133,
+          "y": 9815,
+          "width": 131,
+          "height": 78
+        },
+        "reason": "확대 문맥으로 초안을 수정했어요 (긁적 / scratch)."
+      },
+      {
+        "id": "r18",
+        "kind": "speech",
+        "source": "주방알바는 서빙과 달리 많이 힘들 거예요",
+        "target": "Kitchen work is a lot harder than waiting tables.",
+        "box": {
+          "x": 40,
+          "y": 11930,
+          "width": 210,
+          "height": 110
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r19",
+        "kind": "speech",
+        "source": "위생에도 신경을 써야하구요..",
+        "target": "You have to be careful about hygiene, too.",
+        "box": {
+          "x": 516,
+          "y": 11980,
+          "width": 204,
+          "height": 72
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r20",
+        "kind": "speech",
+        "source": "....",
+        "target": "....",
+        "box": {
+          "x": 75,
+          "y": 12650,
+          "width": 30,
+          "height": 9
+        },
+        "reason": ""
+      },
+      {
+        "id": "r22",
+        "kind": "speech",
+        "source": "..예...",
+        "target": "...Yes...",
+        "box": {
+          "x": 592,
+          "y": 12696,
+          "width": 68,
+          "height": 36
+        },
+        "reason": ""
+      },
+      {
+        "id": "r23",
+        "kind": "sfx",
+        "source": "긁적",
+        "target": "Scratch",
+        "box": {
+          "x": 564,
+          "y": 12910,
+          "width": 63,
+          "height": 64
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r24",
+        "kind": "sfx",
+        "source": "긁적",
+        "target": "Scratch",
+        "box": {
+          "x": 554,
+          "y": 12988,
+          "width": 68,
+          "height": 71
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r26",
+        "kind": "sfx",
+        "box": {
+          "x": 528,
+          "y": 13301,
+          "width": 147,
+          "height": 134
+        },
+        "source": "긁적",
+        "target": "Scratch",
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r25",
+        "kind": "sfx",
+        "source": "긁적",
+        "target": "Scratch",
+        "box": {
+          "x": 521,
+          "y": 13528,
+          "width": 186,
+          "height": 165
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r27",
+        "kind": "speech",
+        "source": "그래서 경력없는 사람들 쓰는건 좀..",
+        "target": "So we're a bit reluctant to hire someone with no experience...",
+        "box": {
+          "x": 316,
+          "y": 14040,
+          "width": 204,
+          "height": 108
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r28",
+        "kind": "speech",
+        "source": "이해하죠..?",
+        "target": "You understand, right?",
+        "box": {
+          "x": 368,
+          "y": 14408,
+          "width": 144,
+          "height": 36
+        },
+        "reason": ""
+      },
+      {
+        "id": "r30",
+        "kind": "speech",
+        "source": "....예..",
+        "target": "...Yes...",
+        "box": {
+          "x": 560,
+          "y": 14801,
+          "width": 73,
+          "height": 33
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r31",
+        "kind": "speech",
+        "source": "개새X가",
+        "target": "Son of a b*tch.",
+        "box": {
+          "x": 470,
+          "y": 16216,
+          "width": 105,
+          "height": 34
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r32",
+        "kind": "speech",
+        "box": {
+          "x": 445,
+          "y": 16618,
+          "width": 112,
+          "height": 69
+        },
+        "source": "존X 훑어보네",
+        "target": "F*cking ogling me.",
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r35",
+        "kind": "speech",
+        "source": "그냥 대놓고 X같이 생겨서 안쓴다고 하든가",
+        "target": "Just say you won't hire me because I look like sh*t.",
+        "box": {
+          "x": 48,
+          "y": 16924,
+          "width": 282,
+          "height": 104
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r36",
+        "kind": "speech",
+        "source": "X나 망해라 이런 식당",
+        "target": "I hope this f*cking place goes under.",
+        "box": {
+          "x": 530,
+          "y": 17585,
+          "width": 139,
+          "height": 70
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r37",
+        "kind": "speech",
+        "source": "....",
+        "target": "...",
+        "box": {
+          "x": 473,
+          "y": 18322,
+          "width": 132,
+          "height": 92
+        },
+        "reason": ""
+      },
+      {
+        "id": "r39",
+        "kind": "speech",
+        "source": "X나 고쳤네",
+        "target": "She's had so much f*cking work done.",
+        "box": {
+          "x": 68,
+          "y": 19798,
+          "width": 140,
+          "height": 36
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r40",
+        "kind": "speech",
+        "source": "미친X",
+        "target": "Crazy f*ck.",
+        "box": {
+          "x": 580,
+          "y": 19802,
+          "width": 78,
+          "height": 36
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r41",
+        "kind": "sfx",
+        "source": "힐끔",
+        "target": "Glance",
+        "box": {
+          "x": 167,
+          "y": 20584,
+          "width": 60,
+          "height": 61
+        },
+        "reason": ""
+      },
+      {
+        "id": "r42",
+        "kind": "sfx",
+        "source": "흘깃",
+        "target": "glance",
+        "box": {
+          "x": 427,
+          "y": 21029,
+          "width": 43,
+          "height": 48
+        },
+        "reason": ""
+      },
+      {
+        "id": "r43",
+        "kind": "sfx",
+        "source": "흘깃",
+        "target": "glance",
+        "box": {
+          "x": 396,
+          "y": 21078,
+          "width": 43,
+          "height": 40
+        },
+        "reason": ""
+      },
+      {
+        "id": "r44",
+        "kind": "speech",
+        "source": "붕X새X",
+        "target": "F*cking loser.",
+        "box": {
+          "x": 112,
+          "y": 21775,
+          "width": 95,
+          "height": 33
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r45",
+        "kind": "sfx",
+        "source": "픽ㅋ..",
+        "target": "Pfft...",
+        "box": {
+          "x": 552,
+          "y": 21974,
+          "width": 41,
+          "height": 35
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r47",
+        "kind": "speech",
+        "source": "아이 참 하지 말래두~",
+        "target": "Oh, come on, I told you to stop!",
+        "box": {
+          "x": 527,
+          "y": 22362,
+          "width": 163,
+          "height": 69
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r48",
+        "kind": "speech",
+        "source": "?",
+        "target": "?",
+        "box": {
+          "x": 453,
+          "y": 22761,
+          "width": 17,
+          "height": 27
+        },
+        "reason": ""
+      },
+      {
+        "id": "r49",
+        "kind": "speech",
+        "source": "왜~ 좋아서 그러는건데",
+        "target": "Why? I just like you.",
+        "box": {
+          "x": 375,
+          "y": 22904,
+          "width": 245,
+          "height": 167
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r50",
+        "kind": "speech",
+        "source": "됐어 지하철이잖아~",
+        "target": "Quit it. We're on the subway!",
+        "box": {
+          "x": 478,
+          "y": 23532,
+          "width": 186,
+          "height": 72
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r51",
+        "kind": "speech",
+        "source": "이 정돈 괜찮지?",
+        "target": "This much is okay, right?",
+        "box": {
+          "x": 98,
+          "y": 23826,
+          "width": 102,
+          "height": 72
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r52",
+        "kind": "speech",
+        "source": "으이그~",
+        "target": "Oh, you!",
+        "box": {
+          "x": 586,
+          "y": 23900,
+          "width": 106,
+          "height": 36
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r55",
+        "kind": "speech",
+        "source": "아니..ㅋㅋ 둘 다 밖에서 저럴 외모들은 아니지 않나..ㅋㅋㅋ",
+        "target": "Ha. With those looks, they're doing that in public?",
+        "box": {
+          "x": 464,
+          "y": 24626,
+          "width": 212,
+          "height": 141
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              40,
+              0
+            ],
+            [
+              175,
+              0
+            ],
+            [
+              208,
+              20
+            ],
+            [
+              211,
+              108
+            ],
+            [
+              180,
+              138
+            ],
+            [
+              38,
+              141
+            ],
+            [
+              1,
+              111
+            ],
+            [
+              0,
+              26
+            ]
+          ],
+          "text": {
+            "x": 5,
+            "y": 6,
+            "width": 202,
+            "height": 129
+          }
+        }
+      },
+      {
+        "id": "r57",
+        "kind": "sfx",
+        "source": "휙!",
+        "target": "SWISH!",
+        "box": {
+          "x": 543,
+          "y": 24813,
+          "width": 84,
+          "height": 91
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r59",
+        "kind": "sfx",
+        "source": "ㅋㅋ...",
+        "target": "Heh...",
+        "box": {
+          "x": 131,
+          "y": 24963,
+          "width": 101,
+          "height": 47
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reviewedStrokes": [
+          [
+            660,
+            4
+          ],
+          [
+            758,
+            8
+          ],
+          [
+            857,
+            11
+          ],
+          [
+            956,
+            14
+          ],
+          [
+            1038,
+            5
+          ],
+          [
+            1055,
+            17
+          ],
+          [
+            1137,
+            8
+          ],
+          [
+            1154,
+            19
+          ],
+          [
+            1236,
+            11
+          ],
+          [
+            1253,
+            21
+          ],
+          [
+            1335,
+            14
+          ],
+          [
+            1352,
+            23
+          ],
+          [
+            1434,
+            17
+          ],
+          [
+            1452,
+            24
+          ],
+          [
+            1532,
+            45
+          ],
+          [
+            1631,
+            47
+          ],
+          [
+            1731,
+            48
+          ],
+          [
+            1830,
+            50
+          ],
+          [
+            1930,
+            51
+          ],
+          [
+            2030,
+            51
+          ],
+          [
+            2130,
+            39
+          ],
+          [
+            2170,
+            12
+          ],
+          [
+            2230,
+            38
+          ],
+          [
+            2271,
+            12
+          ],
+          [
+            2330,
+            36
+          ],
+          [
+            2372,
+            12
+          ],
+          [
+            2430,
+            30
+          ],
+          [
+            2461,
+            4
+          ],
+          [
+            2473,
+            11
+          ],
+          [
+            2530,
+            30
+          ],
+          [
+            2572,
+            13
+          ],
+          [
+            2630,
+            31
+          ],
+          [
+            2670,
+            16
+          ],
+          [
+            2703,
+            4
+          ],
+          [
+            2731,
+            14
+          ],
+          [
+            2746,
+            16
+          ],
+          [
+            2770,
+            17
+          ],
+          [
+            2803,
+            6
+          ],
+          [
+            2832,
+            13
+          ],
+          [
+            2846,
+            17
+          ],
+          [
+            2870,
+            18
+          ],
+          [
+            2903,
+            8
+          ],
+          [
+            2934,
+            10
+          ],
+          [
+            2946,
+            17
+          ],
+          [
+            2970,
+            19
+          ],
+          [
+            3003,
+            10
+          ],
+          [
+            3036,
+            7
+          ],
+          [
+            3046,
+            18
+          ],
+          [
+            3070,
+            20
+          ],
+          [
+            3103,
+            12
+          ],
+          [
+            3138,
+            4
+          ],
+          [
+            3146,
+            19
+          ],
+          [
+            3171,
+            19
+          ],
+          [
+            3195,
+            4
+          ],
+          [
+            3204,
+            12
+          ],
+          [
+            3246,
+            20
+          ],
+          [
+            3272,
+            19
+          ],
+          [
+            3295,
+            6
+          ],
+          [
+            3305,
+            12
+          ],
+          [
+            3346,
+            21
+          ],
+          [
+            3373,
+            19
+          ],
+          [
+            3395,
+            8
+          ],
+          [
+            3406,
+            12
+          ],
+          [
+            3447,
+            20
+          ],
+          [
+            3475,
+            18
+          ],
+          [
+            3495,
+            10
+          ],
+          [
+            3507,
+            12
+          ],
+          [
+            3548,
+            20
+          ],
+          [
+            3577,
+            17
+          ],
+          [
+            3595,
+            11
+          ],
+          [
+            3609,
+            10
+          ],
+          [
+            3649,
+            20
+          ],
+          [
+            3679,
+            15
+          ],
+          [
+            3696,
+            11
+          ],
+          [
+            3711,
+            8
+          ],
+          [
+            3751,
+            19
+          ],
+          [
+            3781,
+            14
+          ],
+          [
+            3797,
+            11
+          ],
+          [
+            3813,
+            6
+          ],
+          [
+            3853,
+            18
+          ],
+          [
+            3886,
+            9
+          ],
+          [
+            3898,
+            11
+          ],
+          [
+            3955,
+            4
+          ],
+          [
+            3960,
+            11
+          ],
+          [
+            3988,
+            7
+          ],
+          [
+            4000,
+            9
+          ],
+          [
+            4061,
+            11
+          ],
+          [
+            4090,
+            5
+          ],
+          [
+            4102,
+            7
+          ],
+          [
+            4162,
+            10
+          ],
+          [
+            4204,
+            5
+          ],
+          [
+            4264,
+            8
+          ],
+          [
+            4306,
+            3
+          ],
+          [
+            4366,
+            6
+          ],
+          [
+            4468,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "r60",
+        "kind": "speech",
+        "source": "미안한데 진짜 1도 안부럽고 흉하기만 하거든?",
+        "target": "Sorry, I'm not even a little jealous. You just look pathetic.",
+        "box": {
+          "x": 94,
+          "y": 25182,
+          "width": 228,
+          "height": 108
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r61",
+        "kind": "sfx",
+        "source": "까득",
+        "target": "Gnaw",
+        "box": {
+          "x": 145,
+          "y": 27777,
+          "width": 86,
+          "height": 56
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": true
+      },
+      {
+        "id": "gnaw-small",
+        "kind": "sfx",
+        "source": "까득",
+        "target": "Gnaw",
+        "box": {
+          "x": 190,
+          "y": 27836,
+          "width": 86,
+          "height": 61
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": true
+      },
+      {
+        "id": "gnaw-large",
+        "kind": "sfx",
+        "source": "까득",
+        "target": "GNAW",
+        "box": {
+          "x": 105,
+          "y": 27895,
+          "width": 162,
+          "height": 104
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reviewedStrokes": [
+          [
+            873,
+            3
+          ],
+          [
+            1034,
+            5
+          ],
+          [
+            1195,
+            7
+          ],
+          [
+            1356,
+            9
+          ],
+          [
+            1518,
+            9
+          ],
+          [
+            1680,
+            9
+          ],
+          [
+            1841,
+            10
+          ],
+          [
+            2003,
+            10
+          ],
+          [
+            2165,
+            10
+          ],
+          [
+            2206,
+            8
+          ],
+          [
+            2311,
+            7
+          ],
+          [
+            2326,
+            11
+          ],
+          [
+            2364,
+            13
+          ],
+          [
+            2469,
+            13
+          ],
+          [
+            2488,
+            11
+          ],
+          [
+            2523,
+            17
+          ],
+          [
+            2617,
+            8
+          ],
+          [
+            2628,
+            17
+          ],
+          [
+            2649,
+            11
+          ],
+          [
+            2684,
+            19
+          ],
+          [
+            2775,
+            33
+          ],
+          [
+            2811,
+            11
+          ],
+          [
+            2844,
+            21
+          ],
+          [
+            2935,
+            36
+          ],
+          [
+            2973,
+            11
+          ],
+          [
+            3004,
+            23
+          ],
+          [
+            3094,
+            52
+          ],
+          [
+            3165,
+            24
+          ],
+          [
+            3255,
+            53
+          ],
+          [
+            3326,
+            24
+          ],
+          [
+            3415,
+            55
+          ],
+          [
+            3487,
+            24
+          ],
+          [
+            3575,
+            57
+          ],
+          [
+            3648,
+            24
+          ],
+          [
+            3736,
+            57
+          ],
+          [
+            3809,
+            24
+          ],
+          [
+            3897,
+            58
+          ],
+          [
+            3971,
+            21
+          ],
+          [
+            4058,
+            59
+          ],
+          [
+            4133,
+            17
+          ],
+          [
+            4219,
+            60
+          ],
+          [
+            4294,
+            13
+          ],
+          [
+            4380,
+            34
+          ],
+          [
+            4417,
+            23
+          ],
+          [
+            4455,
+            11
+          ],
+          [
+            4541,
+            33
+          ],
+          [
+            4579,
+            23
+          ],
+          [
+            4617,
+            11
+          ],
+          [
+            4703,
+            18
+          ],
+          [
+            4723,
+            13
+          ],
+          [
+            4741,
+            23
+          ],
+          [
+            4778,
+            12
+          ],
+          [
+            4865,
+            16
+          ],
+          [
+            4884,
+            13
+          ],
+          [
+            4902,
+            24
+          ],
+          [
+            4939,
+            12
+          ],
+          [
+            5028,
+            13
+          ],
+          [
+            5046,
+            13
+          ],
+          [
+            5064,
+            23
+          ],
+          [
+            5101,
+            12
+          ],
+          [
+            5124,
+            7
+          ],
+          [
+            5191,
+            10
+          ],
+          [
+            5207,
+            14
+          ],
+          [
+            5225,
+            24
+          ],
+          [
+            5262,
+            12
+          ],
+          [
+            5281,
+            13
+          ],
+          [
+            5354,
+            6
+          ],
+          [
+            5369,
+            13
+          ],
+          [
+            5387,
+            24
+          ],
+          [
+            5424,
+            12
+          ],
+          [
+            5439,
+            18
+          ],
+          [
+            5530,
+            14
+          ],
+          [
+            5548,
+            24
+          ],
+          [
+            5585,
+            35
+          ],
+          [
+            5692,
+            13
+          ],
+          [
+            5710,
+            24
+          ],
+          [
+            5747,
+            35
+          ],
+          [
+            5853,
+            14
+          ],
+          [
+            5872,
+            24
+          ],
+          [
+            5908,
+            36
+          ],
+          [
+            5949,
+            10
+          ],
+          [
+            6015,
+            13
+          ],
+          [
+            6033,
+            25
+          ],
+          [
+            6070,
+            36
+          ],
+          [
+            6107,
+            15
+          ],
+          [
+            6176,
+            14
+          ],
+          [
+            6195,
+            32
+          ],
+          [
+            6231,
+            54
+          ],
+          [
+            6338,
+            13
+          ],
+          [
+            6356,
+            34
+          ],
+          [
+            6393,
+            55
+          ],
+          [
+            6499,
+            14
+          ],
+          [
+            6518,
+            35
+          ],
+          [
+            6555,
+            56
+          ],
+          [
+            6661,
+            13
+          ],
+          [
+            6680,
+            36
+          ],
+          [
+            6717,
+            56
+          ],
+          [
+            6822,
+            14
+          ],
+          [
+            6841,
+            37
+          ],
+          [
+            6880,
+            55
+          ],
+          [
+            6983,
+            14
+          ],
+          [
+            7003,
+            37
+          ],
+          [
+            7042,
+            54
+          ],
+          [
+            7145,
+            14
+          ],
+          [
+            7165,
+            37
+          ],
+          [
+            7205,
+            52
+          ],
+          [
+            7306,
+            14
+          ],
+          [
+            7326,
+            37
+          ],
+          [
+            7368,
+            50
+          ],
+          [
+            7468,
+            13
+          ],
+          [
+            7488,
+            36
+          ],
+          [
+            7531,
+            48
+          ],
+          [
+            7629,
+            14
+          ],
+          [
+            7650,
+            35
+          ],
+          [
+            7691,
+            48
+          ],
+          [
+            7790,
+            14
+          ],
+          [
+            7812,
+            34
+          ],
+          [
+            7851,
+            45
+          ],
+          [
+            7952,
+            14
+          ],
+          [
+            7974,
+            32
+          ],
+          [
+            8010,
+            43
+          ],
+          [
+            8113,
+            14
+          ],
+          [
+            8136,
+            29
+          ],
+          [
+            8170,
+            41
+          ],
+          [
+            8275,
+            14
+          ],
+          [
+            8299,
+            26
+          ],
+          [
+            8330,
+            42
+          ],
+          [
+            8436,
+            14
+          ],
+          [
+            8462,
+            23
+          ],
+          [
+            8490,
+            45
+          ],
+          [
+            8598,
+            13
+          ],
+          [
+            8625,
+            19
+          ],
+          [
+            8650,
+            48
+          ],
+          [
+            8759,
+            14
+          ],
+          [
+            8788,
+            4
+          ],
+          [
+            8793,
+            13
+          ],
+          [
+            8811,
+            50
+          ],
+          [
+            8920,
+            14
+          ],
+          [
+            8955,
+            13
+          ],
+          [
+            8972,
+            52
+          ],
+          [
+            9082,
+            14
+          ],
+          [
+            9116,
+            13
+          ],
+          [
+            9133,
+            54
+          ],
+          [
+            9244,
+            13
+          ],
+          [
+            9278,
+            13
+          ],
+          [
+            9295,
+            54
+          ],
+          [
+            9405,
+            14
+          ],
+          [
+            9440,
+            13
+          ],
+          [
+            9457,
+            54
+          ],
+          [
+            9567,
+            13
+          ],
+          [
+            9601,
+            13
+          ],
+          [
+            9620,
+            53
+          ],
+          [
+            9729,
+            13
+          ],
+          [
+            9763,
+            13
+          ],
+          [
+            9783,
+            13
+          ],
+          [
+            9798,
+            40
+          ],
+          [
+            9891,
+            12
+          ],
+          [
+            9925,
+            13
+          ],
+          [
+            9946,
+            7
+          ],
+          [
+            9960,
+            40
+          ],
+          [
+            10053,
+            12
+          ],
+          [
+            10086,
+            13
+          ],
+          [
+            10122,
+            40
+          ],
+          [
+            10216,
+            10
+          ],
+          [
+            10248,
+            13
+          ],
+          [
+            10284,
+            40
+          ],
+          [
+            10379,
+            8
+          ],
+          [
+            10410,
+            13
+          ],
+          [
+            10446,
+            40
+          ],
+          [
+            10542,
+            6
+          ],
+          [
+            10572,
+            12
+          ],
+          [
+            10609,
+            39
+          ],
+          [
+            10705,
+            4
+          ],
+          [
+            10733,
+            13
+          ],
+          [
+            10772,
+            38
+          ],
+          [
+            10895,
+            13
+          ],
+          [
+            10935,
+            5
+          ],
+          [
+            10941,
+            31
+          ],
+          [
+            11057,
+            12
+          ],
+          [
+            11103,
+            31
+          ],
+          [
+            11218,
+            13
+          ],
+          [
+            11265,
+            31
+          ],
+          [
+            11380,
+            13
+          ],
+          [
+            11427,
+            31
+          ],
+          [
+            11542,
+            12
+          ],
+          [
+            11589,
+            31
+          ],
+          [
+            11704,
+            12
+          ],
+          [
+            11751,
+            31
+          ],
+          [
+            11866,
+            12
+          ],
+          [
+            11913,
+            31
+          ],
+          [
+            12028,
+            11
+          ],
+          [
+            12075,
+            31
+          ],
+          [
+            12190,
+            11
+          ],
+          [
+            12237,
+            31
+          ],
+          [
+            12352,
+            10
+          ],
+          [
+            12399,
+            31
+          ],
+          [
+            12515,
+            8
+          ],
+          [
+            12561,
+            31
+          ],
+          [
+            12678,
+            6
+          ],
+          [
+            12723,
+            31
+          ],
+          [
+            12841,
+            4
+          ],
+          [
+            12885,
+            31
+          ],
+          [
+            13047,
+            31
+          ],
+          [
+            13209,
+            31
+          ],
+          [
+            13371,
+            31
+          ],
+          [
+            13533,
+            31
+          ],
+          [
+            13695,
+            31
+          ],
+          [
+            13857,
+            31
+          ],
+          [
+            14019,
+            31
+          ],
+          [
+            14181,
+            31
+          ],
+          [
+            14343,
+            31
+          ],
+          [
+            14505,
+            31
+          ],
+          [
+            14667,
+            31
+          ],
+          [
+            14829,
+            31
+          ],
+          [
+            14991,
+            31
+          ],
+          [
+            15153,
+            31
+          ],
+          [
+            15315,
+            31
+          ],
+          [
+            15477,
+            31
+          ],
+          [
+            15639,
+            31
+          ],
+          [
+            15801,
+            31
+          ],
+          [
+            15963,
+            31
+          ],
+          [
+            16125,
+            31
+          ],
+          [
+            16287,
+            31
+          ]
+        ],
+        "reviewedPaper": {
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 135,
+            "height": 104
+          },
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              162,
+              0
+            ],
+            [
+              162,
+              104
+            ],
+            [
+              0,
+              104
+            ]
+          ]
+        },
+        "reviewedSurfaces": [
+          {
+            "axis": "row",
+            "sample": 15,
+            "outline": [
+              [
+                86,
+                58
+              ],
+              [
+                119,
+                58
+              ],
+              [
+                119,
+                103
+              ],
+              [
+                86,
+                103
+              ]
+            ]
+          },
+          {
+            "axis": "column",
+            "sample": 102,
+            "outline": [
+              [
+                84,
+                91
+              ],
+              [
+                87,
+                87.79999999999927
+              ],
+              [
+                91,
+                83.90000000000146
+              ],
+              [
+                95,
+                80.20000000000073
+              ],
+              [
+                99,
+                77
+              ],
+              [
+                103,
+                74.40000000000146
+              ],
+              [
+                108,
+                71.79999999999927
+              ],
+              [
+                113,
+                69.5
+              ],
+              [
+                118,
+                67.70000000000073
+              ],
+              [
+                121,
+                66.79999999999927
+              ],
+              [
+                121,
+                103
+              ],
+              [
+                84,
+                103
+              ]
+            ],
+            "feather": 0.7
+          },
+          {
+            "axis": "row",
+            "sample": 151,
+            "outline": [
+              [
+                84,
+                88.5
+              ],
+              [
+                87,
+                85.29999999999927
+              ],
+              [
+                91,
+                81.40000000000146
+              ],
+              [
+                95,
+                77.70000000000073
+              ],
+              [
+                99,
+                74.5
+              ],
+              [
+                103,
+                71.90000000000146
+              ],
+              [
+                108,
+                69.29999999999927
+              ],
+              [
+                113,
+                67
+              ],
+              [
+                118,
+                65.20000000000073
+              ],
+              [
+                121,
+                64.29999999999927
+              ],
+              [
+                121,
+                68.59999999999854
+              ],
+              [
+                118,
+                69.5
+              ],
+              [
+                113,
+                71.29999999999927
+              ],
+              [
+                108,
+                73.59999999999854
+              ],
+              [
+                103,
+                76.20000000000073
+              ],
+              [
+                99,
+                78.79999999999927
+              ],
+              [
+                95,
+                82
+              ],
+              [
+                91,
+                85.70000000000073
+              ],
+              [
+                87,
+                89.59999999999854
+              ],
+              [
+                84,
+                92.79999999999927
+              ]
+            ],
+            "feather": 1
+          }
+        ]
+      }
+    ],
+    "disputedEffectBoxes": [
+      {
+        "x": 403,
+        "y": 22031,
+        "width": 78,
+        "height": 68
+      },
+      {
+        "x": 454,
+        "y": 10810,
+        "width": 205,
+        "height": 249
+      },
+      {
+        "x": 131,
+        "y": 18999,
+        "width": 165,
+        "height": 168
+      },
+      {
+        "x": 234,
+        "y": 23986,
+        "width": 133,
+        "height": 136
+      },
+      {
+        "x": 378,
+        "y": 12211,
+        "width": 83,
+        "height": 121
+      },
+      {
+        "x": 557,
+        "y": 21422,
+        "width": 87,
+        "height": 85
+      }
+    ],
+    "reviewVersion": 4
+  },
+  "editorialReview": {
+    "source": "webtoon-01-02.jpg",
+    "baselineSHA256": "5d7305c9b7cb931f156b90ec7d2816d4d208bae0347387bda0c1604c730ef1e4",
+    "changes": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r7",
+      "r8",
+      "r11",
+      "r12",
+      "r18",
+      "r19",
+      "r23",
+      "r24",
+      "r25",
+      "r26",
+      "r27",
+      "r30",
+      "r31",
+      "r32",
+      "r35",
+      "r36",
+      "r39",
+      "r40",
+      "r44",
+      "r45",
+      "r47",
+      "r49",
+      "r50",
+      "r51",
+      "r52",
+      "r55",
+      "r57",
+      "r59",
+      "r60",
+      "r61",
+      "resume-heading",
+      "gnaw-small",
+      "gnaw-large"
+    ],
+    "removedDuplicateOrUnsupported": [
+      "r5",
+      "r6",
+      "r9",
+      "r15",
+      "r17",
+      "r21",
+      "r29",
+      "r33",
+      "r34",
+      "r38",
+      "r46",
+      "r53",
+      "r54",
+      "r56",
+      "r58"
+    ],
+    "inspectedSourceRange": [
+      0,
+      29071
+    ],
+    "notes": [
+      "말줄임표만 있는 두 말풍선은 문장부호를 보존했다.",
+      "이력서에서 판독한 표제·주요 필드를 현지화했다. 배경 소품의 흐릿한 상세 주소, 소형 표의 값, 거리에 멀리 보이는 글씨는 전부 판독할 수 없었다.",
+      "2구간 큰 까득 효과의 흰 외곽에 가린 손가락 윤곽을 양옆의 원화와 연결했다."
+    ]
+  }
+}

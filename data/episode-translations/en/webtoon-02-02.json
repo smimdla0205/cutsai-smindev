@@ -1,0 +1,1590 @@
+{
+  "sourceHash": "152ff9db4c3383b262b8b95a774488b2f6ad6497f285ef729cfc22d02372e385",
+  "result": {
+    "width": 750,
+    "height": 18274,
+    "reviewVersion": 4,
+    "regions": [
+      {
+        "id": "p1",
+        "kind": "speech",
+        "source": "어.. 그건 좀..",
+        "target": "Uh... I'd rather you didn't.",
+        "box": {
+          "x": 62,
+          "y": 235,
+          "width": 157,
+          "height": 33
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p2",
+        "kind": "sfx",
+        "source": "쓰윽..",
+        "target": "SLIDE",
+        "box": {
+          "x": 545,
+          "y": 333,
+          "width": 160,
+          "height": 109
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true
+      },
+      {
+        "id": "p3",
+        "kind": "sfx",
+        "source": "힐끔",
+        "target": "GLANCE",
+        "box": {
+          "x": 580,
+          "y": 1211,
+          "width": 102,
+          "height": 94
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true
+      },
+      {
+        "id": "p4",
+        "kind": "speech",
+        "source": "그럼",
+        "target": "Then...",
+        "box": {
+          "x": 507,
+          "y": 1673,
+          "width": 56,
+          "height": 31
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p5",
+        "kind": "sfx",
+        "source": "부스럭",
+        "target": "RUSTLE",
+        "box": {
+          "x": 518,
+          "y": 2595,
+          "width": 190,
+          "height": 115
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true
+      },
+      {
+        "id": "p6",
+        "kind": "speech",
+        "source": "여기서 전달드리겠습니다.",
+        "target": "...I'll give this to you here.",
+        "box": {
+          "x": 56,
+          "y": 3050,
+          "width": 226,
+          "height": 71
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p7",
+        "kind": "speech",
+        "source": "이게 뭐...",
+        "target": "What is this...?",
+        "box": {
+          "x": 174,
+          "y": 3822,
+          "width": 117,
+          "height": 35
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p8",
+        "kind": "speech",
+        "source": "도.. 돈이 왜..??",
+        "target": "M-money? Why?",
+        "box": {
+          "x": 214,
+          "y": 4858,
+          "width": 196,
+          "height": 32
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p9",
+        "kind": "speech",
+        "source": "대표님께서 계약 체결 전 세부사항에 대해",
+        "target": "My boss asked me to tell you...",
+        "box": {
+          "x": 18,
+          "y": 5426,
+          "width": 294,
+          "height": 75
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true
+      },
+      {
+        "target": "...this is compensation for the terms she left out before you signed.",
+        "source": "전달드리지 못한 것에 대한 위로금이라고 하셨습니다",
+        "kind": "speech",
+        "id": "more",
+        "reviewed": true,
+        "reason": "",
+        "manualPlacement": true,
+        "box": {
+          "x": 96,
+          "y": 5548,
+          "width": 322,
+          "height": 74
+        }
+      },
+      {
+        "id": "p10",
+        "kind": "speech",
+        "source": "갚으실 필요 없이 편하게 사용하시면 됩니다.",
+        "target": "It's yours to spend. You won't have to pay it back.",
+        "box": {
+          "x": 409,
+          "y": 6063,
+          "width": 315,
+          "height": 71
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p11",
+        "kind": "speech",
+        "source": "이게 웬 횡재야",
+        "target": "What a windfall!",
+        "box": {
+          "x": 79,
+          "y": 6522,
+          "width": 88,
+          "height": 78
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              88,
+              0
+            ],
+            [
+              88,
+              78
+            ],
+            [
+              0,
+              78
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 88,
+            "height": 78
+          },
+          "lightInk": false,
+          "mixedInk": false
+        }
+      },
+      {
+        "id": "p12",
+        "kind": "sfx",
+        "source": "실룩",
+        "target": "TWITCH",
+        "box": {
+          "x": 533,
+          "y": 6707,
+          "width": 52,
+          "height": 50
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedStrokes": [
+          [
+            22,
+            3
+          ],
+          [
+            37,
+            7
+          ],
+          [
+            72,
+            7
+          ],
+          [
+            86,
+            12
+          ],
+          [
+            123,
+            9
+          ],
+          [
+            136,
+            15
+          ],
+          [
+            168,
+            3
+          ],
+          [
+            175,
+            9
+          ],
+          [
+            186,
+            17
+          ],
+          [
+            218,
+            7
+          ],
+          [
+            226,
+            30
+          ],
+          [
+            269,
+            39
+          ],
+          [
+            321,
+            39
+          ],
+          [
+            372,
+            40
+          ],
+          [
+            424,
+            40
+          ],
+          [
+            475,
+            41
+          ],
+          [
+            527,
+            41
+          ],
+          [
+            578,
+            42
+          ],
+          [
+            630,
+            24
+          ],
+          [
+            655,
+            17
+          ],
+          [
+            681,
+            43
+          ],
+          [
+            733,
+            43
+          ],
+          [
+            784,
+            44
+          ],
+          [
+            836,
+            45
+          ],
+          [
+            887,
+            47
+          ],
+          [
+            939,
+            47
+          ],
+          [
+            990,
+            49
+          ],
+          [
+            1042,
+            49
+          ],
+          [
+            1093,
+            50
+          ],
+          [
+            1145,
+            50
+          ],
+          [
+            1196,
+            50
+          ],
+          [
+            1248,
+            50
+          ],
+          [
+            1300,
+            29
+          ],
+          [
+            1330,
+            19
+          ],
+          [
+            1352,
+            29
+          ],
+          [
+            1382,
+            20
+          ],
+          [
+            1404,
+            50
+          ],
+          [
+            1457,
+            49
+          ],
+          [
+            1509,
+            48
+          ],
+          [
+            1562,
+            7
+          ],
+          [
+            1570,
+            39
+          ],
+          [
+            1616,
+            3
+          ],
+          [
+            1623,
+            39
+          ],
+          [
+            1675,
+            40
+          ],
+          [
+            1728,
+            39
+          ],
+          [
+            1779,
+            41
+          ],
+          [
+            1830,
+            17
+          ],
+          [
+            1848,
+            24
+          ],
+          [
+            1882,
+            17
+          ],
+          [
+            1901,
+            23
+          ],
+          [
+            1933,
+            18
+          ],
+          [
+            1954,
+            22
+          ],
+          [
+            1985,
+            18
+          ],
+          [
+            2006,
+            22
+          ],
+          [
+            2037,
+            19
+          ],
+          [
+            2058,
+            21
+          ],
+          [
+            2089,
+            19
+          ],
+          [
+            2110,
+            21
+          ],
+          [
+            2141,
+            19
+          ],
+          [
+            2163,
+            20
+          ],
+          [
+            2193,
+            19
+          ],
+          [
+            2215,
+            19
+          ],
+          [
+            2245,
+            18
+          ],
+          [
+            2268,
+            18
+          ],
+          [
+            2297,
+            18
+          ],
+          [
+            2322,
+            3
+          ],
+          [
+            2327,
+            11
+          ],
+          [
+            2350,
+            16
+          ],
+          [
+            2380,
+            9
+          ],
+          [
+            2402,
+            14
+          ],
+          [
+            2432,
+            9
+          ],
+          [
+            2455,
+            12
+          ],
+          [
+            2485,
+            7
+          ],
+          [
+            2508,
+            9
+          ],
+          [
+            2539,
+            3
+          ],
+          [
+            2562,
+            5
+          ]
+        ]
+      },
+      {
+        "id": "p13",
+        "kind": "speech",
+        "source": "그..그래서",
+        "target": "S-so...",
+        "box": {
+          "x": 526,
+          "y": 7113,
+          "width": 132,
+          "height": 44
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true
+      },
+      {
+        "id": "p14",
+        "kind": "speech",
+        "source": "세부사항이란게 뭔데요...?",
+        "target": "What are these details?",
+        "box": {
+          "x": 63,
+          "y": 7527,
+          "width": 323,
+          "height": 35
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p15",
+        "kind": "speech",
+        "source": "이제 전달드리겠습니다.",
+        "target": "I'll explain.",
+        "box": {
+          "x": 474,
+          "y": 8336,
+          "width": 226,
+          "height": 70
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p16",
+        "kind": "narration",
+        "source": "계약자 '최보윤'은 생명보험 수혜자를 '황하나'로 하는 조건으로 제시된 3인 중 1인의 외모를 얻게 되었습니다.",
+        "target": "You, Choi Bo-yoon, received one of three appearances on condition that you name Hwang Hana as your life insurance beneficiary.",
+        "box": {
+          "x": 29,
+          "y": 8507,
+          "width": 317,
+          "height": 125
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              317,
+              0
+            ],
+            [
+              317,
+              125
+            ],
+            [
+              0,
+              125
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 317,
+            "height": 125
+          },
+          "lightInk": false,
+          "mixedInk": false
+        }
+      },
+      {
+        "id": "p17",
+        "kind": "speech",
+        "source": "그 여자 이름이 이름이 황하나였구나",
+        "target": "So her name is Hwang Hana.",
+        "box": {
+          "x": 30,
+          "y": 8854,
+          "width": 254,
+          "height": 88
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p18",
+        "kind": "speech",
+        "source": "본 계약은 계약자의 사망시까지 유효하며,",
+        "target": "This contract stays in effect until your death.",
+        "box": {
+          "x": 24,
+          "y": 9180,
+          "width": 226,
+          "height": 63
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p19",
+        "kind": "speech",
+        "source": "계약기간동안 계약자는 다음과 같은 세부사항을 숙지하고 따라야합니다.",
+        "target": "You must abide by the following terms for its duration.",
+        "box": {
+          "x": 126,
+          "y": 9672,
+          "width": 252,
+          "height": 96
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p20",
+        "kind": "speech",
+        "source": "첫째, 계약자는 금일 기준으로 3일이내에 '황하나'가 제시한 생명보험상품에 가입한다.",
+        "target": "First, within three days, you must take out the life policy Hwang Hana specifies.",
+        "box": {
+          "x": 318,
+          "y": 9990,
+          "width": 310,
+          "height": 99
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true
+      },
+      {
+        "id": "p21",
+        "kind": "speech",
+        "source": "가입 직후 6개월 동안의 보험료는 '황하나'가 납부한다.",
+        "target": "Hwang Hana will pay the first six months' premiums.",
+        "box": {
+          "x": 378,
+          "y": 10128,
+          "width": 348,
+          "height": 66
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              348,
+              0
+            ],
+            [
+              348,
+              66
+            ],
+            [
+              0,
+              66
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 348,
+            "height": 66
+          },
+          "lightInk": false,
+          "mixedInk": false
+        }
+      },
+      {
+        "id": "p22",
+        "kind": "speech",
+        "source": "둘째, 계약자는 보험료를 3개월 이상 납부하지 아니하거나 '황하나'와",
+        "target": "Second, if you miss three months of premiums, or change the beneficiary",
+        "box": {
+          "x": 16,
+          "y": 10601,
+          "width": 379,
+          "height": 65
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true
+      },
+      {
+        "target": "without Hwang Hana's agreement, the special provisions below will apply.",
+        "source": "협의 없이 수익자를 독단으로 변경할 경우 아래 특약사항에 따른다.",
+        "kind": "speech",
+        "id": "clause",
+        "reviewed": true,
+        "reason": "",
+        "manualPlacement": true,
+        "box": {
+          "x": 116,
+          "y": 10733,
+          "width": 385,
+          "height": 69
+        }
+      },
+      {
+        "id": "p23",
+        "kind": "speech",
+        "source": "셋째, 계약자는 도플갱어이다. 하ㅈ..",
+        "target": "Third, you’re her double. But—",
+        "box": {
+          "x": 136,
+          "y": 11096,
+          "width": 495,
+          "height": 44
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              495,
+              0
+            ],
+            [
+              495,
+              44
+            ],
+            [
+              0,
+              44
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 495,
+            "height": 44
+          },
+          "lightInk": false,
+          "mixedInk": false
+        }
+      },
+      {
+        "id": "p24",
+        "kind": "speech",
+        "source": "도플갱어요??",
+        "target": "A doppelgänger?!",
+        "box": {
+          "x": 73,
+          "y": 11818,
+          "width": 172,
+          "height": 32
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p25",
+        "kind": "speech",
+        "source": "그게 무슨 말이에요??",
+        "target": "What do you mean?!",
+        "box": {
+          "x": 457,
+          "y": 11918,
+          "width": 269,
+          "height": 35
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              269,
+              0
+            ],
+            [
+              269,
+              35
+            ],
+            [
+              0,
+              35
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 269,
+            "height": 35
+          },
+          "lightInk": false,
+          "mixedInk": false
+        }
+      },
+      {
+        "id": "p26",
+        "kind": "speech",
+        "source": "어젯밤 당신이 되고싶다고 선택했던 사진속의 여자가 본래 존재라면,",
+        "target": "The woman in the photo you chose last night is the original.",
+        "box": {
+          "x": 440,
+          "y": 12434,
+          "width": 277,
+          "height": 92
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p27",
+        "kind": "speech",
+        "source": "당신은 도플갱어라는 의미입니다.",
+        "target": "You're her double.",
+        "box": {
+          "x": 481,
+          "y": 12805,
+          "width": 218,
+          "height": 60
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p28",
+        "kind": "speech",
+        "source": "...예???",
+        "target": "...What?!",
+        "box": {
+          "x": 104,
+          "y": 13120,
+          "width": 124,
+          "height": 36
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p29",
+        "kind": "speech",
+        "source": "사진 속 인물과 똑같이 만들어준다는 말을 들었을 때 어느정도 눈치는 채셨을 거 아닙니까",
+        "target": "We said you'd look exactly like her. Surely you had some idea?",
+        "box": {
+          "x": 427,
+          "y": 13598,
+          "width": 282,
+          "height": 123
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              282,
+              0
+            ],
+            [
+              282,
+              123
+            ],
+            [
+              0,
+              123
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 282,
+            "height": 123
+          },
+          "lightInk": false,
+          "mixedInk": false
+        }
+      },
+      {
+        "id": "p30",
+        "kind": "speech",
+        "source": "아니 전 그 말이 무슨 전신성형 정도로 생각했지 도플갱어라뇨!",
+        "target": "I thought you meant full-body plastic surgery! Not a doppelgänger!",
+        "box": {
+          "x": 46,
+          "y": 13851,
+          "width": 279,
+          "height": 95
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              279,
+              0
+            ],
+            [
+              279,
+              95
+            ],
+            [
+              0,
+              95
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 279,
+            "height": 95
+          },
+          "lightInk": false,
+          "mixedInk": false
+        }
+      },
+      {
+        "target": "So I have to live her life?!",
+        "source": "그럼 전 이 여자의 인생으로 살아야하는 거예요?!!",
+        "kind": "speech",
+        "id": "live",
+        "reviewed": true,
+        "reason": "",
+        "manualPlacement": true,
+        "box": {
+          "x": 108,
+          "y": 13971,
+          "width": 287,
+          "height": 65
+        },
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              287,
+              0
+            ],
+            [
+              287,
+              65
+            ],
+            [
+              0,
+              65
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 287,
+            "height": 65
+          },
+          "lightInk": false,
+          "mixedInk": false
+        }
+      },
+      {
+        "id": "p31",
+        "kind": "speech",
+        "source": "이 여자가 누군 줄 알고요! 어떤 사람인 줄 알고요!",
+        "target": "I don't even know who she is or what she's like!",
+        "box": {
+          "x": 381,
+          "y": 14476,
+          "width": 267,
+          "height": 62
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p33",
+        "kind": "speech",
+        "source": "존X 찢어지게 가난한 집안에서 가장이란 이름으로 종살이하는 그런 X이면 어떡하라구요!!",
+        "target": "What if I'm some **** slaving away to support a f*cking dirt-poor family?!",
+        "box": {
+          "x": 201,
+          "y": 14991,
+          "width": 369,
+          "height": 124
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p34",
+        "kind": "speech",
+        "source": "질문은 전달사항이 끝난 뒤 받겠습니다.",
+        "target": "Questions when I'm finished, please.",
+        "box": {
+          "x": 60,
+          "y": 16197,
+          "width": 239,
+          "height": 69
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p35",
+        "kind": "speech",
+        "source": "셋째, 계약자는 도플갱어이다. 하지만 계약자가 지닌 고유한 생체정보인 지문, 홍채, 목소리 등은 바뀌지 않고 유지된다.",
+        "target": "Third, you're her double, but you retain your own fingerprints, irises and voice.",
+        "box": {
+          "x": 420,
+          "y": 16754,
+          "width": 309,
+          "height": 158
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              309,
+              0
+            ],
+            [
+              309,
+              158
+            ],
+            [
+              0,
+              158
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 309,
+            "height": 158
+          },
+          "lightInk": false,
+          "mixedInk": false
+        }
+      },
+      {
+        "id": "p36",
+        "kind": "speech",
+        "source": "넷째, '황하나'는 계약자에게 본래 존재에 대한 어떠한 정보도 줄 수 없다.",
+        "target": "Fourth, Hwang Hana may give you no information about the original.",
+        "box": {
+          "x": 12,
+          "y": 17052,
+          "width": 268,
+          "height": 126
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              268,
+              0
+            ],
+            [
+              268,
+              126
+            ],
+            [
+              0,
+              126
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 268,
+            "height": 126
+          },
+          "lightInk": false,
+          "mixedInk": false
+        }
+      },
+      {
+        "id": "p37",
+        "kind": "speech",
+        "source": "다섯째, 계약자는 도플갱어로서 본래 존재와 눈이 마주칠 경우 사망한다.",
+        "target": "Fifth, if you and the original make eye contact, you die.",
+        "box": {
+          "x": 497,
+          "y": 17216,
+          "width": 240,
+          "height": 124
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              240,
+              0
+            ],
+            [
+              240,
+              124
+            ],
+            [
+              0,
+              124
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 240,
+            "height": 124
+          },
+          "lightInk": false,
+          "mixedInk": false
+        }
+      },
+      {
+        "id": "p38",
+        "kind": "sfx",
+        "source": "사망..",
+        "target": "Die...",
+        "box": {
+          "x": 141,
+          "y": 17329,
+          "width": 96,
+          "height": 51
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedStrokes": [
+          [
+            61,
+            10
+          ],
+          [
+            156,
+            12
+          ],
+          [
+            243,
+            6
+          ],
+          [
+            252,
+            12
+          ],
+          [
+            336,
+            25
+          ],
+          [
+            404,
+            4
+          ],
+          [
+            427,
+            30
+          ],
+          [
+            498,
+            8
+          ],
+          [
+            521,
+            32
+          ],
+          [
+            593,
+            10
+          ],
+          [
+            604,
+            3
+          ],
+          [
+            615,
+            34
+          ],
+          [
+            688,
+            17
+          ],
+          [
+            710,
+            35
+          ],
+          [
+            783,
+            19
+          ],
+          [
+            805,
+            36
+          ],
+          [
+            879,
+            20
+          ],
+          [
+            901,
+            37
+          ],
+          [
+            974,
+            62
+          ],
+          [
+            1070,
+            63
+          ],
+          [
+            1165,
+            65
+          ],
+          [
+            1260,
+            66
+          ],
+          [
+            1356,
+            67
+          ],
+          [
+            1451,
+            68
+          ],
+          [
+            1547,
+            68
+          ],
+          [
+            1643,
+            68
+          ],
+          [
+            1738,
+            68
+          ],
+          [
+            1834,
+            68
+          ],
+          [
+            1929,
+            68
+          ],
+          [
+            2024,
+            68
+          ],
+          [
+            2120,
+            66
+          ],
+          [
+            2215,
+            65
+          ],
+          [
+            2311,
+            64
+          ],
+          [
+            2385,
+            4
+          ],
+          [
+            2406,
+            69
+          ],
+          [
+            2479,
+            8
+          ],
+          [
+            2502,
+            71
+          ],
+          [
+            2574,
+            10
+          ],
+          [
+            2597,
+            84
+          ],
+          [
+            2693,
+            84
+          ],
+          [
+            2788,
+            86
+          ],
+          [
+            2884,
+            35
+          ],
+          [
+            2921,
+            49
+          ],
+          [
+            2979,
+            35
+          ],
+          [
+            3019,
+            47
+          ],
+          [
+            3075,
+            35
+          ],
+          [
+            3117,
+            45
+          ],
+          [
+            3171,
+            35
+          ],
+          [
+            3213,
+            44
+          ],
+          [
+            3267,
+            35
+          ],
+          [
+            3308,
+            45
+          ],
+          [
+            3363,
+            35
+          ],
+          [
+            3404,
+            44
+          ],
+          [
+            3460,
+            13
+          ],
+          [
+            3474,
+            20
+          ],
+          [
+            3500,
+            43
+          ],
+          [
+            3556,
+            12
+          ],
+          [
+            3571,
+            18
+          ],
+          [
+            3596,
+            35
+          ],
+          [
+            3633,
+            4
+          ],
+          [
+            3653,
+            10
+          ],
+          [
+            3669,
+            16
+          ],
+          [
+            3692,
+            34
+          ],
+          [
+            3750,
+            8
+          ],
+          [
+            3769,
+            11
+          ],
+          [
+            3788,
+            25
+          ],
+          [
+            3815,
+            5
+          ],
+          [
+            3848,
+            4
+          ],
+          [
+            3866,
+            9
+          ],
+          [
+            3885,
+            23
+          ],
+          [
+            3963,
+            7
+          ],
+          [
+            3981,
+            22
+          ],
+          [
+            4061,
+            3
+          ],
+          [
+            4078,
+            20
+          ],
+          [
+            4174,
+            19
+          ],
+          [
+            4271,
+            17
+          ],
+          [
+            4368,
+            14
+          ],
+          [
+            4466,
+            10
+          ],
+          [
+            4564,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "p40",
+        "kind": "speech",
+        "source": "나머지는 아래 특약사항에 따른다. 끝입니다. 질문 있습니까?",
+        "target": "The special provisions cover the rest. That's all. Any questions?",
+        "box": {
+          "x": 34,
+          "y": 17607,
+          "width": 228,
+          "height": 146
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              228,
+              0
+            ],
+            [
+              228,
+              146
+            ],
+            [
+              0,
+              146
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 228,
+            "height": 146
+          },
+          "lightInk": false,
+          "mixedInk": false
+        }
+      }
+    ]
+  },
+  "editorialReview": {
+    "method": "Independent original reading, localized crop comparison, original page proof and post-lettering verification",
+    "sourceHeight": 18274,
+    "edits": "docs/portfolio/data/episodes-en/editorial/webtoon-02-02.json"
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <script>
+    const section = location.hash.slice(1);
+    const path = section === 'terms' || section === 'prompts' ? '/' + section : '/';
+    location.replace('http://127.0.0.1:3743' + path + location.search);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>컷사이 · 번역 작업실</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="strip.css">
+  <link rel="stylesheet" href="details.css">
+  <script defer src="strip.js"></script>
+  <script defer src="details.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-1 2-2a4 4 0 0 1 6 6l-2 2m-4 2-2 2a4 4 0 0 1-6-6l2-2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 9 3 15-1l-2 5 2 4c-5 4-10-3-15 1"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Zm0 6 9 5 9-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="topbar"><div class="top-inner">
+    <a class="brand" href="#studio" aria-label="컷사이 번역 작업실"><span class="brand-mark" aria-hidden="true"></span>컷사이</a>
+    <nav aria-label="주 메뉴"><a href="#studio">번역 작업실</a><a href="#terms">용어·인물 검수</a><a href="#prompts">프롬프트 검수</a></nav>
+    <button id="uploadBtn" class="quiet upload-button"><svg class="icon"><use href="#upload"/></svg>이미지 열기</button>
+  </div></header>
+  <main id="main" tabindex="-1">
+    <section class="page-head">
+      <div><div class="work-context"><span class="sample-label">샘플 회차</span><span id="contextText">1화 · 마지막 호출</span></div><h1 id="pageTitle">야간 근무</h1></div>
+      <div class="actions">
+        <div class="locale-control"><svg class="icon"><use href="#globe"/></svg><label class="sr" for="locale">번역 언어</label><select id="locale"><option value="en">영어</option><option value="ja">일본어</option><option value="zh-TW">중국어 · 대만 번체</option><option value="zh-CN">중국어 · 본토 간체</option></select></div>
+        <div id="regionWrap"><label class="sr" for="region">영어 지역</label><select id="region"><option value="">공통 영어</option><option value="US">미국</option><option value="CA">캐나다</option><option value="GB">영국</option><option value="AU">호주</option></select></div>
+        <button id="exportBtn" class="solid"><svg class="icon"><use href="#download"/></svg>PNG 저장</button>
+      </div>
+    </section>
+    <div id="studio" class="workspace">
+      <section class="reader" aria-label="원본과 번역본 비교">
+        <div class="reader-tools">
+          <div class="desk-reader-title"><svg class="icon"><use href="#layers"/></svg><h2>컷 비교</h2></div>
+          <div class="side-switch" aria-label="표시할 이미지"><button data-side="source">원본</button><button data-side="target">번역본</button></div>
+          <span class="sync"><svg class="icon"><use href="#link"/></svg>스크롤 연동</span>
+          <button id="mobileIssues" class="mobile-issues"><svg class="icon"><use href="#flag"/></svg><span></span></button>
+        </div>
+        <div class="strip-labels" aria-hidden="true"><span>원본 <small>한국어</small></span><span>번역본 <small id="languageLabel">영어</small></span></div>
+        <div id="stripHost" tabindex="0" aria-label="웹툰 컷 스크롤"></div>
+      </section>
+      <div id="reviewDock"><aside id="reviewPanel" aria-label="번역 검수">
+        <div class="panel-head"><h2>번역 검수</h2><button class="icon-button sheet-close" aria-label="검수 닫기"><svg class="icon"><use href="#close"/></svg></button></div>
+        <button id="issueJump" class="issue-jump"><svg class="icon"><use href="#flag"/></svg><span></span><svg class="icon end"><use href="#arrow"/></svg></button>
+        <div id="queue"></div>
+        <section class="editor">
+          <div class="edit-line"><h3 id="editTitle">선택한 영역</h3><span id="editKind"></span></div>
+          <p class="reason" id="reason"></p>
+          <label for="sourceInput">원문</label><textarea id="sourceInput" rows="2" maxlength="160"></textarea>
+          <label for="targetInput">번역문</label><textarea id="targetInput" rows="2" maxlength="160"></textarea>
+          <label class="check-row" id="verticalRow" hidden><input type="checkbox" id="vertical"> 세로쓰기</label>
+          <button id="suggestBtn" class="text-button">샘플 제안 사용</button>
+          <button id="originalEffect" class="text-button" hidden>원본 효과음 복원</button>
+          <div class="edit-actions"><button class="solid" id="saveEdit">수정 저장</button><button id="addTerm" class="quiet">용어로 저장</button></div>
+        </section>
+      </aside></div>
+    </div>
+    <div id="detailHost" hidden></div>
+  </main>
+  <dialog id="sheet" aria-label="번역 검수"></dialog>
+  <dialog id="uploadDialog" aria-labelledby="uploadTitle"><div class="dialog-body">
+    <header><h2 id="uploadTitle">이미지 열기</h2><button id="closeUpload" class="icon-button" aria-label="닫기"><svg class="icon"><use href="#close"/></svg></button></header>
+    <p>긴 웹툰을 골라 원본 크기와 내용을 확인하세요.</p>
+    <label class="file-input">웹툰 이미지 <input id="imageFile" type="file" accept="image/png,image/jpeg"></label>
+    <p id="fileInfo" role="status"></p><div id="filePreview" hidden><img id="localImage" alt="선택한 웹툰 원본"></div>
+    <p class="preview-note">이 시안의 번역·검수는 샘플 회차에서 체험할 수 있어요.</p>
+  </div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

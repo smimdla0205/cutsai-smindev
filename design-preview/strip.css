@@ -1,0 +1,106 @@
+.strip-scroll {
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.strip-rows {
+  display: grid;
+  gap: clamp(10px, 1.2vw, 18px);
+  padding-bottom: 1px;
+  background: var(--surface-alt, #f5f6f7);
+}
+
+.strip-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--strip-column-gap, 18px);
+  scroll-margin-block-start: 8px;
+}
+
+.strip-frame {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  align-self: start;
+  background: var(--surface, #fff);
+  outline: 1px solid var(--line, #dedfe0);
+  outline-offset: -1px;
+}
+
+.strip-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+button.strip-region {
+  position: absolute;
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 100ms ease, box-shadow 100ms ease;
+}
+
+button.strip-region:hover {
+  border: 2px dashed var(--webtoon, #00dc64);
+  box-shadow: 0 0 0 1px #153524;
+}
+
+button.strip-region[aria-pressed="true"] {
+  border: 2px solid var(--webtoon, #00dc64);
+  box-shadow: inset 0 0 0 1px #153524, 0 0 0 1px #153524;
+}
+
+button.strip-region[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 5px;
+  height: 5px;
+  background: var(--webtoon, #00dc64);
+  border: 1px solid #153524;
+}
+
+button.strip-region:focus-visible {
+  border-color: var(--webtoon, #00dc64);
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #141414;
+}
+
+.strip-region[hidden] {
+  display: none;
+}
+
+.strip-error {
+  display: grid;
+  min-height: 8rem;
+  place-content: center;
+  padding: 1rem;
+  color: var(--ink, #151515);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .strip-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .strip-scroll[data-mobile-side="source"] .strip-frame[data-side="target"],
+  .strip-scroll[data-mobile-side="target"] .strip-frame[data-side="source"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.strip-region {
+    transition: none;
+  }
+}

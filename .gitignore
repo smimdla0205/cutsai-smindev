@@ -1,0 +1,19 @@
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.*
+!.env.example
+
+# 큰 파일 (용량이 커서 git 에서 제외)
+# 웹툰 원본 이미지
+/public/art/
+/public/review-art/
+# 네이버 웹툰 화면 캡처
+/data/captures/
+# 논문 PDF 원본
+/docs/paper/original/
+# 검증 결과 묶음
+*.zip
+docs/portfolio

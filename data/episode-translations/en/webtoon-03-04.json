@@ -1,0 +1,604 @@
+{
+  "sourceHash": "347ef94a4fe0575d2237fba591bb37dca4e16f11e8688098d238a2344cc74416",
+  "result": {
+    "width": 750,
+    "height": 14620,
+    "reviewVersion": 4,
+    "regions": [
+      {
+        "id": "p1",
+        "kind": "speech",
+        "source": "민소매에 짧은.. 몸에 붙는 그런 옷 입고오시면 좋구요",
+        "target": "...wear something sleeveless, short, and snug.",
+        "box": {
+          "x": 122,
+          "y": 467,
+          "width": 196,
+          "height": 97
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p2",
+        "kind": "speech",
+        "source": "아 아니, 다른 뜻이 있는게 아니라 그런 옷을 입어주셔야 근육 움직임이 잘 보이고",
+        "target": "Oh, I don’t mean anything by it! It just lets us see your muscles move,",
+        "box": {
+          "x": 29,
+          "y": 747,
+          "width": 266,
+          "height": 133
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              266,
+              0
+            ],
+            [
+              266,
+              133
+            ],
+            [
+              0,
+              133
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 266,
+            "height": 133
+          }
+        }
+      },
+      {
+        "id": "p3",
+        "kind": "speech",
+        "source": "저희도 자세 잡아드리는데 도움이 되니까 그러는 거예요",
+        "target": "so we can help you with your form.",
+        "box": {
+          "x": 388,
+          "y": 1255,
+          "width": 295,
+          "height": 93
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p5",
+        "kind": "speech",
+        "source": "아무튼 한 번 생각해 보시고 조만간 찾아와주세요",
+        "target": "Anyway, think it over and stop by soon.",
+        "box": {
+          "x": 125,
+          "y": 1545,
+          "width": 328,
+          "height": 71
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p6",
+        "kind": "speech",
+        "source": "예..",
+        "target": "Okay...",
+        "box": {
+          "x": 554,
+          "y": 1920,
+          "width": 50,
+          "height": 36
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p8",
+        "kind": "speech",
+        "source": "아 긴 하루였다",
+        "target": "What a long day.",
+        "box": {
+          "x": 556,
+          "y": 2452,
+          "width": 146,
+          "height": 72
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p7",
+        "kind": "sfx",
+        "source": "풀썩",
+        "target": "FLOP",
+        "box": {
+          "x": 291,
+          "y": 2462,
+          "width": 227,
+          "height": 157
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true
+      },
+      {
+        "id": "p9",
+        "kind": "speech",
+        "source": "역시 예쁘고 볼 일이야..",
+        "target": "Being pretty really does pay off...",
+        "box": {
+          "x": 496,
+          "y": 3763,
+          "width": 222,
+          "height": 84
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p10",
+        "kind": "narration",
+        "source": "다음날",
+        "target": "The next day",
+        "box": {
+          "x": 90,
+          "y": 4818,
+          "width": 72,
+          "height": 28
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p11",
+        "kind": "speech",
+        "source": "보윤아",
+        "target": "Bo-yoon.",
+        "box": {
+          "x": 104,
+          "y": 7132,
+          "width": 88,
+          "height": 36
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p12",
+        "kind": "speech",
+        "source": "ㅇ...예?!!",
+        "target": "Y-yes?!",
+        "box": {
+          "x": 516,
+          "y": 7525,
+          "width": 185,
+          "height": 44
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p13",
+        "kind": "speech",
+        "source": "너.. 형편이 많이 어렵니..?",
+        "target": "Are you... having money problems?",
+        "box": {
+          "x": 51,
+          "y": 7883,
+          "width": 171,
+          "height": 72
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              171,
+              0
+            ],
+            [
+              171,
+              72
+            ],
+            [
+              0,
+              72
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 171,
+            "height": 72
+          }
+        }
+      },
+      {
+        "id": "p25",
+        "kind": "speech",
+        "source": "첫날, 둘째 날 같은 옷 입고 온 것도 그렇고..",
+        "target": "You wore the same clothes two days in a row...",
+        "box": {
+          "x": 78,
+          "y": 8002,
+          "width": 238,
+          "height": 74
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              238,
+              0
+            ],
+            [
+              238,
+              74
+            ],
+            [
+              0,
+              74
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 238,
+            "height": 74
+          }
+        }
+      },
+      {
+        "id": "p14",
+        "kind": "speech",
+        "source": "난 말야. 우리 매장 커트러리 개수 하나 하나 다 확인해.",
+        "target": "I count every piece of cutlery in this restaurant.",
+        "box": {
+          "x": 20,
+          "y": 8370,
+          "width": 300,
+          "height": 114
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              300,
+              0
+            ],
+            [
+              300,
+              114
+            ],
+            [
+              0,
+              114
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 300,
+            "height": 114
+          }
+        }
+      },
+      {
+        "id": "p15",
+        "kind": "speech",
+        "source": "너 출근하던 첫 날도 내가 그냥 눈감아 준거야",
+        "target": "I let it slide on your first day.",
+        "box": {
+          "x": 487,
+          "y": 8497,
+          "width": 220,
+          "height": 115
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              220,
+              0
+            ],
+            [
+              220,
+              115
+            ],
+            [
+              0,
+              115
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 220,
+            "height": 115
+          }
+        }
+      },
+      {
+        "id": "p16",
+        "kind": "speech",
+        "source": "...예..",
+        "target": "...Yes.",
+        "box": {
+          "x": 213,
+          "y": 9585,
+          "width": 83,
+          "height": 38
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              83,
+              0
+            ],
+            [
+              83,
+              38
+            ],
+            [
+              0,
+              38
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 83,
+            "height": 38
+          }
+        }
+      },
+      {
+        "id": "p17",
+        "kind": "speech",
+        "source": "이 바닥이 얼마나 좁은데, 너 도벽으로 잘렸단 이야기 돌면 일자리 구하기도 어려워",
+        "target": "It’s a small industry. If word gets out you were fired for stealing, good luck finding another job.",
+        "box": {
+          "x": 33,
+          "y": 9763,
+          "width": 267,
+          "height": 133
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              267,
+              0
+            ],
+            [
+              267,
+              133
+            ],
+            [
+              0,
+              133
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 267,
+            "height": 133
+          }
+        }
+      },
+      {
+        "id": "p18",
+        "kind": "speech",
+        "source": "우리 보윤이 여기 월급도 아쉬운 상황이잖아",
+        "target": "And you really need this paycheck, don’t you, Bo-yoon?",
+        "box": {
+          "x": 440,
+          "y": 9817,
+          "width": 255,
+          "height": 63
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p19",
+        "kind": "speech",
+        "source": "그래서 말인데.. 이번엔 내가 눈감아 줄까 하거든",
+        "target": "So I’m thinking I might let it slide this time.",
+        "box": {
+          "x": 28,
+          "y": 10362,
+          "width": 235,
+          "height": 111
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p20",
+        "kind": "speech",
+        "source": "대신, 너도",
+        "target": "But in return,",
+        "box": {
+          "x": 171,
+          "y": 11554,
+          "width": 132,
+          "height": 33
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p21",
+        "kind": "speech",
+        "source": "나한테",
+        "target": "shouldn’t you do",
+        "box": {
+          "x": 534,
+          "y": 11940,
+          "width": 84,
+          "height": 36
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p22",
+        "kind": "speech",
+        "source": "뭔가를",
+        "target": "something",
+        "box": {
+          "x": 64,
+          "y": 12468,
+          "width": 101,
+          "height": 43
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              101,
+              0
+            ],
+            [
+              101,
+              43
+            ],
+            [
+              0,
+              43
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 101,
+            "height": 43
+          }
+        }
+      },
+      {
+        "id": "p23",
+        "kind": "speech",
+        "source": "해줘야 하지 않겠니?",
+        "target": "for me?",
+        "box": {
+          "x": 214,
+          "y": 13413,
+          "width": 358,
+          "height": 48
+        },
+        "reason": "",
+        "manualPlacement": false,
+        "reviewed": true
+      },
+      {
+        "id": "p24",
+        "kind": "label",
+        "source": "만화가족",
+        "target": "Manhwa Family",
+        "box": {
+          "x": 600,
+          "y": 14560,
+          "width": 107,
+          "height": 40
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              107,
+              0
+            ],
+            [
+              107,
+              40
+            ],
+            [
+              0,
+              40
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 107,
+            "height": 40
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@source "../**/*.{ts,tsx,js}";
+
+@custom-variant workspace-narrow (@media (max-width: 760px));
+@custom-variant workspace-small (@media (max-width: 389px));
+@custom-variant compact-terms (@container terms (max-width: 35rem));
+
+:root {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #16181a;
+  --primary: #007d40;
+  --primary-hover: #006b35;
+  --primary-foreground: #fff;
+  --secondary: #f1f3f5;
+  --secondary-foreground: #202428;
+  --muted: #f5f6f7;
+  --muted-foreground: #555d66;
+  --accent: #e8faef;
+  --accent-foreground: #006637;
+  --popover: #fff;
+  --popover-foreground: var(--foreground);
+  --card: #fff;
+  --card-foreground: var(--foreground);
+  --border: #dfe2e5;
+  --input: #a8afb7;
+  --ring: #006637;
+  --destructive: #b42318;
+  --webtoon: #00dc64;
+  --warning: #81410d;
+  --warning-surface: #fff4df;
+  --radius: 6px;
+  --font-ui: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+}
+@theme inline {
+  --font-sans: var(--font-ui);
+  --font-heading: var(--font-ui);
+  --color-background: var(--background);
+  --color-page: #f7f8f9;
+  --color-webtoon: var(--webtoon);
+  --color-drop-border: #bbc5c1;
+  --color-drop-surface: #fafcfb;
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--warning-surface);
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: var(--radius);
+  --radius-xl: 8px;
+  --shadow-focus-ring: 0 0 0 3px var(--ring);
+}
+@layer base {
+  * { @apply border-border; }
+  button:not(:disabled), [role="option"] { @apply cursor-pointer; }
+  :focus-visible { @apply outline-2 outline-offset-[3px] outline-ring; }
+}

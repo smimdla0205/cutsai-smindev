@@ -1,0 +1,820 @@
+{
+  "sourceHash": "95590b47241d8b8d36b2943a8103493050e6191da297241f290eb62986702b9d",
+  "result": {
+    "width": 750,
+    "height": 27670,
+    "regions": [
+      {
+        "id": "r1",
+        "kind": "sign",
+        "source": "강남",
+        "target": "Gangnam",
+        "box": {
+          "x": 573,
+          "y": 263,
+          "width": 94,
+          "height": 119
+        },
+        "reason": "확대 판독한 원문과 번역을 확인해 주세요."
+      },
+      {
+        "id": "r2",
+        "kind": "speech",
+        "source": "야!",
+        "target": "Hey!",
+        "box": {
+          "x": 70,
+          "y": 980,
+          "width": 38,
+          "height": 32
+        },
+        "reason": ""
+      },
+      {
+        "id": "r3",
+        "kind": "speech",
+        "source": "봐봐!",
+        "target": "Look!",
+        "box": {
+          "x": 404,
+          "y": 1905,
+          "width": 60,
+          "height": 29
+        },
+        "reason": ""
+      },
+      {
+        "id": "r4",
+        "kind": "speech",
+        "source": "대박",
+        "target": "Wow.",
+        "box": {
+          "x": 350,
+          "y": 2566,
+          "width": 74,
+          "height": 42
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r5",
+        "kind": "speech",
+        "source": "ㅈㄴ이뻐",
+        "target": "She's so damn pretty.",
+        "box": {
+          "x": 58,
+          "y": 3124,
+          "width": 98,
+          "height": 32
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r6",
+        "kind": "speech",
+        "source": "들고 있는 것도 다 명품임ㅇㅇ..",
+        "target": "Even her bags are designer...",
+        "box": {
+          "x": 515,
+          "y": 4239,
+          "width": 169,
+          "height": 62
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r7",
+        "kind": "narration",
+        "source": "확실히",
+        "target": "No doubt about it.",
+        "box": {
+          "x": 101,
+          "y": 5670,
+          "width": 102,
+          "height": 40
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r8",
+        "kind": "narration",
+        "source": "누가봐도",
+        "target": "Anyone can see",
+        "box": {
+          "x": 560,
+          "y": 6536,
+          "width": 122,
+          "height": 36
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r9",
+        "kind": "narration",
+        "source": "난 예뻐",
+        "target": "I'm pretty.",
+        "box": {
+          "x": 89,
+          "y": 7611,
+          "width": 126,
+          "height": 44
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r10",
+        "kind": "narration",
+        "source": "비록",
+        "target": "Even though",
+        "box": {
+          "x": 334,
+          "y": 9472,
+          "width": 88,
+          "height": 50
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r11",
+        "kind": "narration",
+        "source": "한 달 전까지만 해도",
+        "target": "just a month ago",
+        "box": {
+          "x": 218,
+          "y": 10479,
+          "width": 322,
+          "height": 43
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r12",
+        "kind": "narration",
+        "source": "내 인생은 시궁창이었지만",
+        "target": "my life was a total mess...",
+        "box": {
+          "x": 290,
+          "y": 11124,
+          "width": 204,
+          "height": 180
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r13",
+        "kind": "narration",
+        "source": "나를 바꿔줘",
+        "target": "Change Me",
+        "box": {
+          "x": 155,
+          "y": 12070,
+          "width": 454,
+          "height": 112
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              1,
+              1
+            ],
+            [
+              453,
+              1
+            ],
+            [
+              453,
+              111
+            ],
+            [
+              1,
+              111
+            ]
+          ],
+          "text": {
+            "x": 3,
+            "y": 2,
+            "width": 448,
+            "height": 108
+          },
+          "lightInk": true,
+          "mixedInk": true,
+          "surfaceSample": [
+            4,
+            3
+          ]
+        }
+      },
+      {
+        "id": "r15",
+        "kind": "label",
+        "source": "이지호",
+        "target": "Lee Ji-ho",
+        "box": {
+          "x": 312,
+          "y": 12499,
+          "width": 132,
+          "height": 31
+        },
+        "reason": "",
+        "manualPlacement": true,
+        "reviewed": true
+      },
+      {
+        "id": "r16",
+        "kind": "label",
+        "source": "호띠",
+        "target": "Hotti",
+        "box": {
+          "x": 350,
+          "y": 12655,
+          "width": 53,
+          "height": 28
+        },
+        "reason": ""
+      },
+      {
+        "id": "r18",
+        "kind": "narration",
+        "source": "나는 오늘 죽을 것이다.",
+        "target": "I'm going to die today.",
+        "box": {
+          "x": 224,
+          "y": 13348,
+          "width": 319,
+          "height": 41
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r19",
+        "kind": "narration",
+        "source": "이 쓰레기같은 인생에서 탈출하는 방법은",
+        "target": "The only way out of this shitty life",
+        "box": {
+          "x": 460,
+          "y": 14572,
+          "width": 252,
+          "height": 64
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r20",
+        "kind": "narration",
+        "source": "죽음밖에 없기 때문이다",
+        "target": "is to die.",
+        "box": {
+          "x": 36,
+          "y": 15296,
+          "width": 254,
+          "height": 32
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r21",
+        "kind": "label",
+        "source": "5.12 토",
+        "target": "Sat 5/12",
+        "box": {
+          "x": 358,
+          "y": 15847,
+          "width": 60,
+          "height": 19
+        },
+        "reason": ""
+      },
+      {
+        "id": "r22",
+        "kind": "speech",
+        "source": "아빠 결혼식 못가서 죄송해요 재혼 축하드려요..",
+        "target": "Sorry I missed the wedding, Dad. Congrats on getting remarried...",
+        "box": {
+          "x": 362,
+          "y": 15914,
+          "width": 258,
+          "height": 51
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r23",
+        "kind": "speech",
+        "source": "그래",
+        "target": "Yeah.",
+        "box": {
+          "x": 153,
+          "y": 16000,
+          "width": 42,
+          "height": 25
+        },
+        "reason": ""
+      },
+      {
+        "id": "r24",
+        "kind": "label",
+        "source": "11.20 화",
+        "target": "Tue 11/20",
+        "box": {
+          "x": 353,
+          "y": 16052,
+          "width": 70,
+          "height": 21
+        },
+        "reason": ""
+      },
+      {
+        "id": "r26",
+        "kind": "speech",
+        "source": "아빠.. 새엄마랑 여동생들이 제 연락 불편해하는 건알지만.. 이번달 생활비가 안들어와서요..",
+        "target": "Dad... I know my stepmom and sisters don't like me texting, but I haven't gotten this month's money...",
+        "box": {
+          "x": 321,
+          "y": 16102,
+          "width": 284,
+          "height": 76
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r27",
+        "kind": "speech",
+        "box": {
+          "x": 144,
+          "y": 16222,
+          "width": 132,
+          "height": 30
+        },
+        "source": "방그ㅁ 보냈다",
+        "target": "Just sent it.",
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r28",
+        "kind": "label",
+        "source": "2.10 일",
+        "target": "Sun 2/10",
+        "box": {
+          "x": 356,
+          "y": 16297,
+          "width": 59,
+          "height": 21
+        },
+        "reason": ""
+      },
+      {
+        "id": "r29",
+        "kind": "speech",
+        "source": "아빠 잘 지내시죠? 연락 껄끄러워 하시는 걸 알지만 생활비가 들어오지 않아서..",
+        "target": "How are you, Dad? I know it's awkward to hear from me, but the money hasn't come through...",
+        "box": {
+          "x": 325,
+          "y": 16369,
+          "width": 283,
+          "height": 78
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r30",
+        "kind": "label",
+        "source": "4.10 수",
+        "target": "Wed 4/10",
+        "box": {
+          "x": 353,
+          "y": 16498,
+          "width": 61,
+          "height": 20
+        },
+        "reason": ""
+      },
+      {
+        "id": "r31",
+        "kind": "speech",
+        "source": "아빠..?",
+        "target": "Dad...?",
+        "box": {
+          "x": 537,
+          "y": 16582,
+          "width": 68,
+          "height": 25
+        },
+        "reason": ""
+      },
+      {
+        "id": "r32",
+        "kind": "label",
+        "source": "오늘",
+        "target": "Today",
+        "box": {
+          "x": 363,
+          "y": 16661,
+          "width": 36,
+          "height": 21
+        },
+        "reason": ""
+      },
+      {
+        "id": "r33",
+        "kind": "speech",
+        "source": "아빠 혹시 엄마 연락처 아세요??",
+        "target": "Dad, do you have Mom's number??",
+        "box": {
+          "x": 327,
+          "y": 16741,
+          "width": 289,
+          "height": 26
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r34",
+        "kind": "speech",
+        "source": "...씨X..",
+        "target": "...F*ck...",
+        "box": {
+          "x": 508,
+          "y": 17060,
+          "width": 94,
+          "height": 36
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r35",
+        "kind": "sfx",
+        "source": "띠링♪",
+        "target": "Ding♪",
+        "box": {
+          "x": 448,
+          "y": 18031,
+          "width": 189,
+          "height": 99
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r36",
+        "kind": "sfx",
+        "source": "후다닥",
+        "target": "SCURRY",
+        "box": {
+          "x": 79,
+          "y": 18458,
+          "width": 126,
+          "height": 194
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r37",
+        "kind": "speech",
+        "source": "아",
+        "target": "Ah",
+        "box": {
+          "x": 131,
+          "y": 19136,
+          "width": 30,
+          "height": 32
+        },
+        "reason": ""
+      },
+      {
+        "id": "r38",
+        "kind": "speech",
+        "source": "씨X 진짜..",
+        "target": "F*ck, seriously...",
+        "box": {
+          "x": 492,
+          "y": 19578,
+          "width": 130,
+          "height": 36
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r40",
+        "kind": "speech",
+        "source": "아!!!",
+        "target": "Ah!!!",
+        "box": {
+          "x": 144,
+          "y": 21378,
+          "width": 64,
+          "height": 38
+        },
+        "reason": ""
+      },
+      {
+        "id": "r41",
+        "kind": "sfx",
+        "source": "촤악",
+        "target": "SPLASH",
+        "box": {
+          "x": 515,
+          "y": 21526,
+          "width": 126,
+          "height": 223
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r42",
+        "kind": "speech",
+        "source": "존X 차가워 씨X!!!",
+        "target": "It's f*cking cold! Sh*t!!!",
+        "box": {
+          "x": 460,
+          "y": 21896,
+          "width": 158,
+          "height": 80
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r43",
+        "kind": "speech",
+        "source": "아으.. 추워 추워 추워..",
+        "target": "Brr... Cold, cold, cold...",
+        "box": {
+          "x": 132,
+          "y": 22221,
+          "width": 197,
+          "height": 68
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r44",
+        "kind": "sfx",
+        "source": "후다닥",
+        "target": "SCURRY",
+        "box": {
+          "x": 214,
+          "y": 22546,
+          "width": 148,
+          "height": 90
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r45",
+        "kind": "sfx",
+        "source": "풀썩",
+        "target": "Plop",
+        "box": {
+          "x": 544,
+          "y": 23089,
+          "width": 112,
+          "height": 150
+        },
+        "reason": "같은 자리의 두 확대 번역과 분리한 획을 확인했어요. 원문 판독은 풀썩 / 푹썩 / 퐁 썩예요."
+      },
+      {
+        "id": "r46",
+        "kind": "sfx",
+        "source": "달칵",
+        "target": "Click",
+        "box": {
+          "x": 528,
+          "y": 23753,
+          "width": 80,
+          "height": 74
+        },
+        "reason": "효과음 원문을 확인해 주세요 (달칵 / 딸칵). 같은 원문과 반복음의 번역을 확인했어요. 확대 판독은 딸칵 / click예요."
+      },
+      {
+        "id": "r47",
+        "kind": "sfx",
+        "source": "달칵",
+        "target": "Click",
+        "box": {
+          "x": 248,
+          "y": 23809,
+          "width": 86,
+          "height": 75
+        },
+        "reason": "효과음 원문을 확인해 주세요 (달칵 / 딸칵)."
+      },
+      {
+        "id": "r48",
+        "kind": "speech",
+        "source": "아!! 병X같은 ㄴ!!",
+        "target": "Argh!! What a f*cking idiot!!",
+        "box": {
+          "x": 94,
+          "y": 24154,
+          "width": 178,
+          "height": 82
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r49",
+        "kind": "sfx",
+        "source": "홱!",
+        "target": "WHOOSH!",
+        "box": {
+          "x": 576,
+          "y": 24299,
+          "width": 121,
+          "height": 156
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r50",
+        "kind": "speech",
+        "source": "전기 끊긴 것도 처 까먹냐!!",
+        "target": "How could I forget they cut the power?!",
+        "box": {
+          "x": 464,
+          "y": 24704,
+          "width": 208,
+          "height": 80
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r51",
+        "kind": "speech",
+        "source": "..진짜..",
+        "target": "...Seriously...",
+        "box": {
+          "x": 475,
+          "y": 24992,
+          "width": 90,
+          "height": 33
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r52",
+        "kind": "speech",
+        "source": "..씨X..",
+        "target": "...F*ck...",
+        "box": {
+          "x": 186,
+          "y": 25454,
+          "width": 84,
+          "height": 36
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r53",
+        "kind": "sign",
+        "source": "강남",
+        "target": "Gangnam",
+        "box": {
+          "x": 565,
+          "y": 26936,
+          "width": 153,
+          "height": 197
+        },
+        "reason": ""
+      }
+    ],
+    "disputedEffectBoxes": [
+      {
+        "x": 269,
+        "y": 18669,
+        "width": 298,
+        "height": 286
+      },
+      {
+        "x": 90,
+        "y": 3740,
+        "width": 165,
+        "height": 310
+      },
+      {
+        "x": 598,
+        "y": 6907,
+        "width": 69,
+        "height": 95
+      },
+      {
+        "x": 452,
+        "y": 3255,
+        "width": 66,
+        "height": 124
+      }
+    ],
+    "reviewVersion": 4
+  },
+  "editorialReview": {
+    "source": "webtoon-01-01.jpg",
+    "baselineSHA256": "08ec7f1a65baf4562169b68cb17906b5d151955c885ff95b6abb7fe4184cd283",
+    "changes": [
+      "r4",
+      "r5",
+      "r6",
+      "r7",
+      "r8",
+      "r9",
+      "r10",
+      "r11",
+      "r12",
+      "r13",
+      "r15",
+      "r18",
+      "r19",
+      "r20",
+      "r22",
+      "r26",
+      "r27",
+      "r29",
+      "r33",
+      "r34",
+      "r35",
+      "r36",
+      "r38",
+      "r41",
+      "r42",
+      "r43",
+      "r44",
+      "r48",
+      "r49",
+      "r50",
+      "r51",
+      "r52"
+    ],
+    "removedDuplicates": [
+      "r14",
+      "r17",
+      "r25"
+    ],
+    "removedUnsupported": [
+      "r39"
+    ],
+    "inspectedSourceRange": [
+      0,
+      27670
+    ],
+    "sourceScope": "Legible Korean story text, credits and sound effects, including repeated locations."
+  }
+}

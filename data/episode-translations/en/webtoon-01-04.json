@@ -1,0 +1,1805 @@
+{
+  "sourceHash": "b80905ed51e6b9c2f1cfbbca77daa1d9285ef5e597859a418ffe8a1161ac3be3",
+  "result": {
+    "width": 750,
+    "height": 21799,
+    "regions": [
+      {
+        "id": "r1",
+        "kind": "speech",
+        "source": "나랑",
+        "target": "Do you want",
+        "box": {
+          "x": 66,
+          "y": 228,
+          "width": 56,
+          "height": 34
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r2",
+        "kind": "speech",
+        "source": "거래할래?",
+        "target": "to make a deal with me?",
+        "box": {
+          "x": 570,
+          "y": 302,
+          "width": 128,
+          "height": 36
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r3",
+        "kind": "speech",
+        "source": "마침 오늘 거래 하나가 펑크나서..",
+        "target": "One of my deals fell through today...",
+        "box": {
+          "x": 86,
+          "y": 1102,
+          "width": 147,
+          "height": 107
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r7",
+        "kind": "speech",
+        "source": "...키가",
+        "target": "Height...",
+        "box": {
+          "x": 211,
+          "y": 1902,
+          "width": 111,
+          "height": 37
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": true
+      },
+      {
+        "id": "r6",
+        "kind": "speech",
+        "source": "167.. 음, 맞구나",
+        "target": "167 cm... Yes, that fits.",
+        "box": {
+          "x": 140,
+          "y": 1982,
+          "width": 140,
+          "height": 78
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": true
+      },
+      {
+        "id": "r8",
+        "kind": "speech",
+        "source": "자, 골라봐",
+        "target": "Alright, pick one.",
+        "box": {
+          "x": 114,
+          "y": 2783,
+          "width": 86,
+          "height": 68
+        },
+        "reason": ""
+      },
+      {
+        "id": "r9",
+        "kind": "speech",
+        "source": "내가 너를",
+        "target": "I can make you",
+        "box": {
+          "x": 91,
+          "y": 3690,
+          "width": 118,
+          "height": 33
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "form-age-value",
+        "source": "22세",
+        "target": "22 yrs",
+        "box": {
+          "x": 609,
+          "y": 4038,
+          "width": 41,
+          "height": 14
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              41,
+              0
+            ],
+            [
+              41,
+              14
+            ],
+            [
+              0,
+              14
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 41,
+            "height": 14
+          }
+        }
+      },
+      {
+        "id": "form-age",
+        "source": "신체나이",
+        "target": "Body age",
+        "box": {
+          "x": 525,
+          "y": 4039,
+          "width": 68,
+          "height": 12
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              68,
+              0
+            ],
+            [
+              68,
+              12
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 68,
+            "height": 12
+          }
+        }
+      },
+      {
+        "id": "form-height",
+        "source": "신장",
+        "target": "Height",
+        "box": {
+          "x": 212,
+          "y": 4040,
+          "width": 69,
+          "height": 15
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              69,
+              0
+            ],
+            [
+              69,
+              15
+            ],
+            [
+              0,
+              15
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 69,
+            "height": 15
+          }
+        }
+      },
+      {
+        "id": "form-weight",
+        "source": "체중",
+        "target": "Weight",
+        "box": {
+          "x": 371,
+          "y": 4040,
+          "width": 65,
+          "height": 15
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              65,
+              0
+            ],
+            [
+              65,
+              15
+            ],
+            [
+              0,
+              15
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 65,
+            "height": 15
+          }
+        }
+      },
+      {
+        "id": "form-eye-length",
+        "source": "눈의 길이",
+        "target": "Eye length",
+        "box": {
+          "x": 213,
+          "y": 4060,
+          "width": 72,
+          "height": 15
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              72,
+              0
+            ],
+            [
+              72,
+              15
+            ],
+            [
+              0,
+              15
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 72,
+            "height": 15
+          }
+        }
+      },
+      {
+        "id": "form-eye-width",
+        "source": "눈의 폭",
+        "target": "Eye width",
+        "box": {
+          "x": 370,
+          "y": 4060,
+          "width": 72,
+          "height": 15
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              72,
+              0
+            ],
+            [
+              72,
+              15
+            ],
+            [
+              0,
+              15
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 72,
+            "height": 15
+          }
+        }
+      },
+      {
+        "id": "r10",
+        "kind": "speech",
+        "source": "여기 있는 애들 중 한 명의 외모로 바꿔줄게",
+        "target": "look like any one of these women.",
+        "box": {
+          "x": 482,
+          "y": 4075,
+          "width": 201,
+          "height": 105
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "form-eye-gap",
+        "source": "양 눈 사이 거리",
+        "target": "Eye spacing",
+        "box": {
+          "x": 207,
+          "y": 4079,
+          "width": 78,
+          "height": 16
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              78,
+              0
+            ],
+            [
+              78,
+              16
+            ],
+            [
+              0,
+              16
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 78,
+            "height": 16
+          }
+        }
+      },
+      {
+        "id": "form-eye-angle",
+        "source": "눈의 경사도",
+        "target": "Eye tilt",
+        "box": {
+          "x": 371,
+          "y": 4079,
+          "width": 71,
+          "height": 16
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              71,
+              0
+            ],
+            [
+              71,
+              16
+            ],
+            [
+              0,
+              16
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 71,
+            "height": 16
+          }
+        }
+      },
+      {
+        "id": "form-small-weight",
+        "source": "체중",
+        "target": "Wt.",
+        "box": {
+          "x": 127,
+          "y": 4096,
+          "width": 45,
+          "height": 14
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              45,
+              0
+            ],
+            [
+              45,
+              14
+            ],
+            [
+              0,
+              14
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 45,
+            "height": 14
+          }
+        }
+      },
+      {
+        "id": "form-brow-gap",
+        "source": "눈-눈썹사이",
+        "target": "Brow gap",
+        "box": {
+          "x": 208,
+          "y": 4099,
+          "width": 74,
+          "height": 16
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              74,
+              0
+            ],
+            [
+              74,
+              16
+            ],
+            [
+              0,
+              16
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 74,
+            "height": 16
+          }
+        }
+      },
+      {
+        "id": "form-bust",
+        "source": "가슴 사이즈",
+        "target": "Bust",
+        "box": {
+          "x": 369,
+          "y": 4099,
+          "width": 72,
+          "height": 16
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              72,
+              0
+            ],
+            [
+              72,
+              16
+            ],
+            [
+              0,
+              16
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 72,
+            "height": 16
+          }
+        }
+      },
+      {
+        "id": "form-small-height",
+        "source": "신장",
+        "target": "Ht.",
+        "box": {
+          "x": 30,
+          "y": 4105,
+          "width": 30,
+          "height": 15
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              30,
+              15
+            ],
+            [
+              0,
+              15
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 30,
+            "height": 15
+          }
+        }
+      },
+      {
+        "id": "form-small-eye-width",
+        "source": "눈의 폭",
+        "target": "Eye width",
+        "box": {
+          "x": 124,
+          "y": 4117,
+          "width": 57,
+          "height": 14
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              57,
+              0
+            ],
+            [
+              57,
+              14
+            ],
+            [
+              0,
+              14
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 57,
+            "height": 14
+          }
+        }
+      },
+      {
+        "id": "form-skin",
+        "source": "피부톤",
+        "target": "Skin tone",
+        "box": {
+          "x": 370,
+          "y": 4119,
+          "width": 66,
+          "height": 17
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              66,
+              0
+            ],
+            [
+              66,
+              17
+            ],
+            [
+              0,
+              17
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 66,
+            "height": 17
+          }
+        }
+      },
+      {
+        "id": "form-eyelids",
+        "source": "쌍꺼풀",
+        "target": "Eyelid fold",
+        "box": {
+          "x": 205,
+          "y": 4120,
+          "width": 78,
+          "height": 16
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              78,
+              0
+            ],
+            [
+              78,
+              16
+            ],
+            [
+              0,
+              16
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 78,
+            "height": 16
+          }
+        }
+      },
+      {
+        "id": "form-small-eye",
+        "source": "눈의 길이",
+        "target": "Eye len.",
+        "box": {
+          "x": 30,
+          "y": 4123,
+          "width": 34,
+          "height": 15
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              34,
+              15
+            ],
+            [
+              0,
+              15
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 34,
+            "height": 15
+          }
+        }
+      },
+      {
+        "id": "r11",
+        "kind": "speech",
+        "source": "예..??",
+        "target": "Huh..??",
+        "box": {
+          "x": 590,
+          "y": 4400,
+          "width": 78,
+          "height": 36
+        },
+        "reason": ""
+      },
+      {
+        "id": "r12",
+        "kind": "speech",
+        "source": "넌 대신",
+        "target": "In return,",
+        "box": {
+          "x": 197,
+          "y": 5226,
+          "width": 88,
+          "height": 32
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r13",
+        "kind": "speech",
+        "source": "나한테 1억만 줘",
+        "target": "give me 100 million won.",
+        "box": {
+          "x": 588,
+          "y": 5822,
+          "width": 108,
+          "height": 72
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r14",
+        "kind": "speech",
+        "source": "..저 그런 돈 없는데요",
+        "target": "...I don't have that kind of money.",
+        "box": {
+          "x": 92,
+          "y": 6024,
+          "width": 141,
+          "height": 69
+        },
+        "reason": ""
+      },
+      {
+        "id": "r15",
+        "kind": "speech",
+        "source": "성형외과 영업하는 X인가 보네",
+        "target": "Must be some f*cking plastic surgery rep.",
+        "box": {
+          "x": 478,
+          "y": 6517,
+          "width": 195,
+          "height": 107
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r16",
+        "kind": "speech",
+        "source": "괜찮아",
+        "target": "It's okay.",
+        "box": {
+          "x": 456,
+          "y": 6944,
+          "width": 88,
+          "height": 36
+        },
+        "reason": ""
+      },
+      {
+        "id": "r17",
+        "kind": "speech",
+        "source": "생명보험 가입하면 되지",
+        "target": "Just take out life insurance.",
+        "box": {
+          "x": 148,
+          "y": 7542,
+          "width": 174,
+          "height": 72
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r18",
+        "kind": "speech",
+        "source": "나를 수혜자로 해서",
+        "target": "Name me as the beneficiary.",
+        "box": {
+          "x": 523,
+          "y": 8179,
+          "width": 176,
+          "height": 73
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r19",
+        "kind": "sfx",
+        "source": "섬",
+        "target": "SHIV",
+        "box": {
+          "x": 17,
+          "y": 8574,
+          "width": 189,
+          "height": 368
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "shiver-2",
+        "kind": "sfx",
+        "source": "뜩",
+        "target": "ER!",
+        "box": {
+          "x": 525,
+          "y": 8575,
+          "width": 164,
+          "height": 277
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r20",
+        "kind": "speech",
+        "source": "생각해봐",
+        "target": "Think about it.",
+        "box": {
+          "x": 368,
+          "y": 9350,
+          "width": 146,
+          "height": 46
+        },
+        "reason": ""
+      },
+      {
+        "id": "r21",
+        "kind": "speech",
+        "source": "이 얼굴과 몸매면",
+        "target": "With this face and body,",
+        "box": {
+          "x": 462,
+          "y": 10026,
+          "width": 146,
+          "height": 84
+        },
+        "reason": ""
+      },
+      {
+        "id": "r22",
+        "kind": "speech",
+        "source": "넌 완전히 다른 인생을 살 수 있어",
+        "target": "you can live a completely new life.",
+        "box": {
+          "x": 516,
+          "y": 10334,
+          "width": 150,
+          "height": 108
+        },
+        "reason": ""
+      },
+      {
+        "id": "r23",
+        "kind": "narration",
+        "source": "다른..",
+        "target": "A different...",
+        "box": {
+          "x": 503,
+          "y": 12205,
+          "width": 80,
+          "height": 37
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r25",
+        "kind": "narration",
+        "source": "인생..",
+        "target": "life...",
+        "box": {
+          "x": 576,
+          "y": 12334,
+          "width": 80,
+          "height": 39
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r26",
+        "kind": "speech",
+        "source": "..저기..",
+        "target": "Um...",
+        "box": {
+          "x": 268,
+          "y": 12858,
+          "width": 98,
+          "height": 40
+        },
+        "reason": ""
+      },
+      {
+        "id": "r27",
+        "kind": "speech",
+        "source": "제가 생명보험에 가입해도요..",
+        "target": "Even if I sign up...",
+        "box": {
+          "x": 56,
+          "y": 13590,
+          "width": 154,
+          "height": 108
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r28",
+        "kind": "speech",
+        "source": "당장 보험금 낼 돈이 없는데..",
+        "target": "I can't afford the premiums right now...",
+        "box": {
+          "x": 498,
+          "y": 13614,
+          "width": 190,
+          "height": 110
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r29",
+        "kind": "speech",
+        "source": "괜찮아 가입만 하면",
+        "target": "That's fine. Just sign up.",
+        "box": {
+          "x": 74,
+          "y": 14384,
+          "width": 143,
+          "height": 69
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r30",
+        "kind": "speech",
+        "source": "내가 6개월치는 내줄게",
+        "target": "I'll cover the first 6 months",
+        "box": {
+          "x": 556,
+          "y": 14454,
+          "width": 134,
+          "height": 108
+        },
+        "reason": ""
+      },
+      {
+        "id": "r31",
+        "kind": "speech",
+        "source": "어때?",
+        "target": "So, what do you think?",
+        "box": {
+          "x": 81,
+          "y": 15159,
+          "width": 88,
+          "height": 39
+        },
+        "reason": ""
+      },
+      {
+        "id": "r32",
+        "kind": "speech",
+        "source": "괜찮은 조건이지 않아?",
+        "target": "Sounds like a solid deal, right?",
+        "box": {
+          "x": 484,
+          "y": 15220,
+          "width": 202,
+          "height": 74
+        },
+        "reason": ""
+      },
+      {
+        "id": "r33",
+        "kind": "speech",
+        "source": "...이 얼굴과 외모면.. 뭘 해도 돈을 벌긴 할거야..",
+        "target": "With that face and body, I could make money doing anything...",
+        "box": {
+          "x": 42,
+          "y": 15664,
+          "width": 232,
+          "height": 154
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r34",
+        "kind": "speech",
+        "source": "성형수술하고 낫는 동안 생활비는 우선 사채 쓰면..",
+        "target": "I could borrow from a loan shark until I recover from surgery...",
+        "box": {
+          "x": 486,
+          "y": 15750,
+          "width": 176,
+          "height": 142
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "r35",
+        "kind": "speech",
+        "source": "하..할게요..!",
+        "target": "A-alright... I'll do it!",
+        "box": {
+          "x": 296,
+          "y": 16238,
+          "width": 216,
+          "height": 50
+        },
+        "reason": ""
+      },
+      {
+        "id": "r36",
+        "kind": "speech",
+        "source": "이.. 이 여자로 할게요..!",
+        "target": "I... I choose her!",
+        "box": {
+          "x": 247,
+          "y": 16855,
+          "width": 170,
+          "height": 141
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": true
+      },
+      {
+        "id": "r37",
+        "kind": "speech",
+        "source": "성형수술은 언제 할 수 있나요?!",
+        "target": "When can I get the surgery?!",
+        "box": {
+          "x": 426,
+          "y": 17628,
+          "width": 184,
+          "height": 138
+        },
+        "reason": ""
+      },
+      {
+        "id": "r38",
+        "kind": "speech",
+        "source": "벌써",
+        "target": "You've already",
+        "box": {
+          "x": 112,
+          "y": 19000,
+          "width": 80,
+          "height": 48
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "form-second-age-value",
+        "source": "21세",
+        "target": "21 yrs",
+        "box": {
+          "x": 669,
+          "y": 19528,
+          "width": 56,
+          "height": 22
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              56,
+              0
+            ],
+            [
+              56,
+              22
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 56,
+            "height": 22
+          }
+        }
+      },
+      {
+        "id": "form-second-body-age",
+        "source": "신체나이",
+        "target": "Body age",
+        "box": {
+          "x": 556,
+          "y": 19534,
+          "width": 98,
+          "height": 21
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              98,
+              0
+            ],
+            [
+              98,
+              21
+            ],
+            [
+              0,
+              21
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 98,
+            "height": 21
+          }
+        }
+      },
+      {
+        "id": "form-second-weight",
+        "source": "체중",
+        "target": "Weight",
+        "box": {
+          "x": 376,
+          "y": 19539,
+          "width": 72,
+          "height": 22
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              72,
+              0
+            ],
+            [
+              72,
+              22
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 72,
+            "height": 22
+          }
+        }
+      },
+      {
+        "id": "form-second-height",
+        "source": "신장",
+        "target": "Height",
+        "box": {
+          "x": 179,
+          "y": 19546,
+          "width": 74,
+          "height": 20
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              74,
+              0
+            ],
+            [
+              74,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 74,
+            "height": 20
+          }
+        }
+      },
+      {
+        "id": "r39",
+        "kind": "speech",
+        "source": "바뀌었어",
+        "target": "changed.",
+        "box": {
+          "x": 366,
+          "y": 20050,
+          "width": 158,
+          "height": 46
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": false
+      },
+      {
+        "id": "form-file-age-val",
+        "source": "21세",
+        "target": "21 yrs",
+        "box": {
+          "x": 171,
+          "y": 20583,
+          "width": 43,
+          "height": 20
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              43,
+              0
+            ],
+            [
+              43,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 43,
+            "height": 20
+          }
+        }
+      },
+      {
+        "id": "form-file-age",
+        "source": "신체나이",
+        "target": "Body age",
+        "box": {
+          "x": 80,
+          "y": 20587,
+          "width": 69,
+          "height": 20
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              69,
+              0
+            ],
+            [
+              69,
+              20
+            ],
+            [
+              0,
+              20
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 69,
+            "height": 20
+          }
+        }
+      },
+      {
+        "id": "form-file-eye",
+        "source": "눈동자 지름",
+        "target": "Iris diam.",
+        "box": {
+          "x": 80,
+          "y": 20610,
+          "width": 69,
+          "height": 17
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              69,
+              0
+            ],
+            [
+              69,
+              17
+            ],
+            [
+              0,
+              17
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 69,
+            "height": 17
+          }
+        }
+      },
+      {
+        "id": "form-file-bust",
+        "source": "가슴 / 허리 / 골반",
+        "target": "Bust / waist / hips",
+        "box": {
+          "x": 80,
+          "y": 20648,
+          "width": 82,
+          "height": 19
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              82,
+              0
+            ],
+            [
+              82,
+              19
+            ],
+            [
+              0,
+              19
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 82,
+            "height": 19
+          }
+        }
+      },
+      {
+        "id": "form-file-shape",
+        "source": "계란형",
+        "target": "Oval",
+        "box": {
+          "x": 174,
+          "y": 20669,
+          "width": 48,
+          "height": 18
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              48,
+              0
+            ],
+            [
+              48,
+              18
+            ],
+            [
+              0,
+              18
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 48,
+            "height": 18
+          }
+        }
+      },
+      {
+        "id": "form-file-eyes-ratio",
+        "source": "눈 가로 폭 : 눈 사이 간격",
+        "target": "Eye width / spacing",
+        "box": {
+          "x": 27,
+          "y": 20689,
+          "width": 128,
+          "height": 18
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              128,
+              0
+            ],
+            [
+              128,
+              18
+            ],
+            [
+              0,
+              18
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 128,
+            "height": 18
+          }
+        }
+      },
+      {
+        "id": "form-file-lips-ratio",
+        "source": "입술의 가로 : 입술 세로",
+        "target": "Lip width / height",
+        "box": {
+          "x": 28,
+          "y": 20711,
+          "width": 131,
+          "height": 18
+        },
+        "kind": "label",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reason": "",
+        "reviewedPaper": {
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              131,
+              0
+            ],
+            [
+              131,
+              18
+            ],
+            [
+              0,
+              18
+            ]
+          ],
+          "text": {
+            "x": 0,
+            "y": 0,
+            "width": 131,
+            "height": 18
+          }
+        }
+      },
+      {
+        "id": "r40",
+        "kind": "speech",
+        "source": "...예?",
+        "target": "...Huh?",
+        "box": {
+          "x": 353,
+          "y": 20867,
+          "width": 94,
+          "height": 45
+        },
+        "reason": ""
+      },
+      {
+        "id": "r41",
+        "kind": "label",
+        "source": "만화가족",
+        "target": "Manhwa Family",
+        "box": {
+          "x": 558,
+          "y": 21742,
+          "width": 177,
+          "height": 37
+        },
+        "reason": "",
+        "reviewed": true,
+        "manualPlacement": true,
+        "reviewedPaper": {
+          "outline": [
+            [
+              43,
+              2
+            ],
+            [
+              144,
+              2
+            ],
+            [
+              145,
+              27
+            ],
+            [
+              43,
+              27
+            ]
+          ],
+          "text": {
+            "x": 4,
+            "y": 3,
+            "width": 169,
+            "height": 31
+          }
+        }
+      }
+    ],
+    "disputedEffectBoxes": [
+      {
+        "x": 13,
+        "y": 18076,
+        "width": 448,
+        "height": 599
+      },
+      {
+        "x": 463,
+        "y": 7138,
+        "width": 274,
+        "height": 260
+      },
+      {
+        "x": 517,
+        "y": 3296,
+        "width": 212,
+        "height": 173
+      },
+      {
+        "x": 393,
+        "y": 2386,
+        "width": 328,
+        "height": 155
+      },
+      {
+        "x": 128,
+        "y": 13193,
+        "width": 322,
+        "height": 152
+      },
+      {
+        "x": 70,
+        "y": 14574,
+        "width": 133,
+        "height": 139
+      },
+      {
+        "x": 205,
+        "y": 14766,
+        "width": 109,
+        "height": 216
+      },
+      {
+        "x": 441,
+        "y": 20130,
+        "width": 102,
+        "height": 93
+      },
+      {
+        "x": 526,
+        "y": 5485,
+        "width": 78,
+        "height": 138
+      },
+      {
+        "x": 372,
+        "y": 19066,
+        "width": 153,
+        "height": 74
+      }
+    ],
+    "reviewVersion": 4
+  },
+  "editorialReview": {
+    "source": "webtoon-01-04.jpg",
+    "baselineSHA256": "fb16735b45dfa6032b68838506b7fe332cabc0c710295068b09326bc04e33bfb",
+    "changes": [
+      "r1",
+      "r2",
+      "r3",
+      "r6",
+      "r7",
+      "r9",
+      "r10",
+      "r12",
+      "r13",
+      "r15",
+      "r17",
+      "r18",
+      "r19",
+      "r23",
+      "r25",
+      "r27",
+      "r28",
+      "r29",
+      "r33",
+      "r34",
+      "r36",
+      "r38",
+      "r39",
+      "r41",
+      "shiver-2"
+    ],
+    "removedDuplicateOrUnsupported": [
+      "r4",
+      "r5",
+      "r24"
+    ],
+    "inspectedSourceRange": [
+      0,
+      21799
+    ],
+    "notes": [
+      "옆 표에서 잘렸거나 다른 말풍선에 가려진 칸은 남은 획으로 값을 추정하지 않았다."
+    ]
+  }
+}
