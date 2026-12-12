@@ -2,10 +2,12 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Check, LoaderCircle } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DownloadTranslation } from '@/components/download-translation';
+import { PartNav, partAnchor, type PartStatus } from '@/components/part-nav';
 import { UploadedStudio } from '@/components/uploaded-studio';
+import { useEpisodeTerms } from '@/components/use-term-list';
 import { useUploadedWork } from '@/components/use-uploaded-work';
 import { useWorkspace } from '@/components/workspace-provider';
 import { languages, localeKey, type Locale, type Region, type WorkspaceModel } from '@/lib/episode';
@@ -20,9 +22,11 @@ import { reviewVersion } from '@/lib/webtoon';
 type Episode = NonNullable<Awaited<ReturnType<typeof getReviewEpisode>>>;
 type Part = Episode['parts'][number];
 type Language = Pick<WorkspaceModel, 'locale' | 'region'>;
+type Glossary = ReturnType<typeof useEpisodeTerms>['glossary'];
 const preferenceKey = 'cutsai-episode-review-language';
 const storageScope = 'episode-review';
 const selectStyle = 'min-h-10 rounded-md border border-input bg-card px-2 text-sm font-medium';
+const partSection = 'mt-6 scroll-mt-2';
 
 function workId(part: Part) {
   return storageScope + ':' + part.hash;
@@ -38,8 +42,20 @@ async function openPart(part: Part, signal: AbortSignal) {
   return openImageFile(file);
 }
 
-function PartReview({ part, model, batchIsTranslatingPart, onClose }: {
-  part: Part; model: WorkspaceModel; batchIsTranslatingPart: boolean; onClose: () => void;
+// 번역 전 구간은 원본을 그대로 이어 보여 준다. 원본 크기를 미리 잡아 두어 구간 이동 위치가 밀리지 않는다.
+function PartOriginal({ part, status }: { part: Part; status: string }) {
+  return <section id={partAnchor(part.number)} aria-label={part.number + '구간 검수'} className={partSection}>
+    <div className="mb-3 flex flex-wrap items-center gap-2">
+      <h2 className="mr-auto text-xl font-bold">{part.number}구간</h2>
+      <span className="text-sm text-muted-foreground">{status}</span>
+    </div>
+    <img src={part.url} width={part.width} height={part.height} alt={part.number + '구간 원본'} loading="lazy" decoding="async"
+      className="mx-auto block h-auto w-full max-w-[960px] border bg-card" />
+  </section>;
+}
+
+function PartReview({ part, model, glossary, batchIsTranslatingPart }: {
+  part: Part; model: WorkspaceModel; glossary: Glossary; batchIsTranslatingPart: boolean;
 }) {
   const { notify } = useWorkspace();
   const { image, work, selectImage, opening, storageFailed, saveRegion, translate, translating, cancel,
@@ -62,12 +78,10 @@ function PartReview({ part, model, batchIsTranslatingPart, onClose }: {
   const result = image && work.results[localeKey(model)];
   const problem = error || (image && !opening && !result ? '저장된 번역 결과를 불러올 수 없어요.' : '');
   const stale = result && (result.reviewVersion ?? 0) < reviewVersion;
-  const reviewModel = { ...model, terms: work.terms };
-  return <section aria-label={part.number + '구간 검수'} className="mt-6">
+  return <section id={partAnchor(part.number)} aria-label={part.number + '구간 검수'} className={partSection}>
     <div className="mb-3 flex flex-wrap items-center justify-end gap-2">
-      <h2 className="mr-auto text-xl font-bold">{part.number}구간 검수</h2>
+      <h2 className="mr-auto text-xl font-bold">{part.number}구간</h2>
       {image && result && <DownloadTranslation image={image} result={result} locale={model.locale} notify={notify} />}
-      <Button variant="outline" onClick={onClose}>검수 닫기</Button>
     </div>
     {problem ? <div className="flex flex-wrap items-center gap-3">
       <p role="alert" className="text-sm text-destructive">{problem}</p>
@@ -80,12 +94,12 @@ function PartReview({ part, model, batchIsTranslatingPart, onClose }: {
           <span role="status" className="text-sm">다시 번역 중…</span>
           <Button variant="outline" onClick={() => { cancel(); notify('구간 재번역을 취소했어요.'); }}>재번역 취소</Button>
         </> : <Button variant="outline" disabled={batchIsTranslatingPart}
-          onClick={() => void translate(reviewModel)}>{stale ? '최신 기준으로 다시 번역' : '미확인 구간 다시 번역'}</Button>}
+          onClick={() => void translate(model)}>{stale ? '최신 기준으로 다시 번역' : '미확인 구간 다시 번역'}</Button>}
       </div>}
       {translationError && <p role="alert" className="mb-3 text-sm text-destructive">{translationError}</p>}
       {storageFailed && <p role="alert" className="mb-3 text-sm text-destructive">수정 내용을 브라우저에 저장할 수 없어 현재 탭에만 보관해요.</p>}
       <UploadedStudio key={generation} image={image} result={result} locale={model.locale} notify={notify}
-        onSave={(region, asTerm) => saveRegion(reviewModel, region, asTerm, notify)} />
+        onSave={(region, asTerm) => saveRegion(model, region, asTerm, notify, glossary)} />
     </> : <p role="status" className="text-sm text-muted-foreground">검수 화면을 여는 중…</p>}
   </section>;
 }
@@ -98,7 +112,8 @@ type SessionProps = {
 
 function ReviewSession({ episode, language, changeLanguage }: SessionProps) {
   const { model: workspace } = useWorkspace();
-  const model: WorkspaceModel = { ...language, prompts: workspace.prompts, terms: [] };
+  const terms = useEpisodeTerms(episode.number);
+  const model: WorkspaceModel = { ...language, prompts: workspace.prompts, terms: terms.terms };
   const key = localeKey(model);
   const [completed, setCompleted] = useState<number[]>([]);
   const [loading, setLoading] = useState(true);
@@ -108,7 +123,6 @@ function ReviewSession({ episode, language, changeLanguage }: SessionProps) {
   const [active, setActive] = useState<number | null>(null);
   const [problem, setProblem] = useState<{ part: number; message: string } | null>(null);
   const [stopped, setStopped] = useState(false);
-  const [selected, setSelected] = useState<Part | null>(null);
   const batch = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -142,7 +156,7 @@ function ReviewSession({ episode, language, changeLanguage }: SessionProps) {
   }, []);
 
   async function run() {
-    if (batch.current || loading || loadError || bundleError) return;
+    if (batch.current || loading || loadError || bundleError || !terms.ready) return;
     const controller = new AbortController();
     batch.current = controller;
     const { signal } = controller;
@@ -163,7 +177,7 @@ function ReviewSession({ episode, language, changeLanguage }: SessionProps) {
           const image = await openPart(part, signal);
           try {
             signal.throwIfAborted();
-            const result = await translateImage(image, { ...model, terms: saved.terms }, signal);
+            const result = await translateImage(image, model, signal);
             signal.throwIfAborted();
             await accessWork(id, previous => previous.results[key] ? previous : {
               ...previous, results: { ...previous.results, [key]: result },
@@ -191,6 +205,12 @@ function ReviewSession({ episode, language, changeLanguage }: SessionProps) {
   }
 
   const remaining = episode.parts.length - completed.length;
+  const termCount = model.terms.filter(term => term.locale === model.locale).length;
+  const statuses = episode.parts.map(({ number }): PartStatus => {
+    const done = completed.includes(number), working = active === number, failed = problem?.part === number;
+    return { number, tone: done ? 'done' : working ? 'working' : failed ? 'failed' : 'waiting',
+      text: done ? '번역 완료' : working ? '번역 중' : failed ? '번역 실패' : loading ? '확인 중' : '대기' };
+  });
   return <>
     <div className="flex flex-wrap items-end justify-between gap-4 rounded-t-lg border bg-card p-4 sm:px-6">
       <div className="flex flex-wrap items-end gap-3">
@@ -208,7 +228,7 @@ function ReviewSession({ episode, language, changeLanguage }: SessionProps) {
         </label>}
       </div>
       {active !== null ? <Button variant="outline" onClick={() => batch.current?.abort()}>번역 취소</Button> :
-        remaining > 0 && <Button disabled={loading || loadError || bundleError} onClick={() => void run()}>
+        remaining > 0 && <Button disabled={loading || loadError || bundleError || !terms.ready} onClick={() => void run()}>
           {completed.length || problem || stopped ? '남은 구간 번역' : '회차 전체 번역'}
         </Button>}
     </div>
@@ -217,36 +237,21 @@ function ReviewSession({ episode, language, changeLanguage }: SessionProps) {
         {loading ? '저장된 번역 확인 중…' : loadError ? '저장된 번역을 확인할 수 없어요.' :
           (stopped ? '번역을 중단했어요. ' : '') + '번역 완료 ' + completed.length + ' / ' + episode.parts.length + '구간'}
       </p>
+      {terms.ready && <p className="mb-3 text-sm text-muted-foreground">
+        작품 전체 공통과 {episode.number}화의 {languages[language.locale]} 용어 {termCount}개를 번역에 반영해요.
+      </p>}
+      {terms.failed && <p role="alert" className="mb-3 text-sm text-destructive">용어를 브라우저에 저장하거나 읽을 수 없어요.</p>}
       {bundleError && <div className="mb-3 flex flex-wrap items-center gap-2">
         <p role="alert" className="text-sm text-warning">공통 영어 검수본을 불러올 수 없어요.</p>
         <Button variant="outline" onClick={() => setAttempt(n => n + 1)}>검수본 다시 확인</Button>
       </div>}
-      {loadError ? <Button variant="outline" onClick={() => setAttempt(n => n + 1)}>다시 확인</Button> :
-        <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {episode.parts.map(part => {
-            const done = completed.includes(part.number);
-            const working = active === part.number;
-            const failed = problem?.part === part.number;
-            return <li key={part.number}>
-              <button type="button" disabled={!done}
-                aria-label={done ? part.number + '구간 검수 열기' : undefined}
-                aria-pressed={done ? selected?.number === part.number : undefined}
-                onClick={() => setSelected(part)}
-                className="flex min-h-14 w-full items-center justify-between gap-2 rounded-md border px-3 py-2 text-left enabled:hover:bg-accent aria-pressed:border-primary aria-pressed:bg-accent">
-                <span className="font-semibold">{part.number}구간</span>
-                <span className={'flex items-center gap-1 text-sm ' + (done ? 'text-accent-foreground' : failed ? 'text-destructive' : 'text-muted-foreground')}>
-                  {working && <LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin" />}
-                  {done && <Check aria-hidden="true" className="size-4" />}
-                  {done ? '검수 열기' : working ? '번역 중' : failed ? '번역 실패' : loading ? '확인 중' : '대기'}
-                </span>
-              </button>
-            </li>;
-          })}
-        </ol>}
+      {loadError ? <Button variant="outline" onClick={() => setAttempt(n => n + 1)}>다시 확인</Button> : <PartNav parts={statuses} />}
       {problem && <p role="alert" className="mt-3 text-sm text-destructive">{problem.part}구간 · {problem.message}</p>}
     </div>
-    {selected && !loading && <PartReview key={selected.number} part={selected} model={model}
-      batchIsTranslatingPart={active === selected.number} onClose={() => setSelected(null)} />}
+    {!loadError && episode.parts.map((part, index) => completed.includes(part.number) && !loading && terms.ready
+      ? <PartReview key={part.number} part={part} model={model} glossary={terms.glossary}
+        batchIsTranslatingPart={active === part.number} />
+      : <PartOriginal key={part.number} part={part} status={statuses[index].text} />)}
   </>;
 }
 

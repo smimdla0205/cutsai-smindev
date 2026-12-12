@@ -1,4 +1,5 @@
-import { getReviewEpisode, reviewEpisodes } from '@/lib/review-episodes';
+import { reviewEpisodes } from '@/lib/episode';
+import { getReviewEpisode } from '@/lib/review-episodes';
 
 export const dynamic = 'force-static';
 

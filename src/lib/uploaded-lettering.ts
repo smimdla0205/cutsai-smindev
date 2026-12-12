@@ -1,7 +1,7 @@
 import type { OpenImage } from "@/components/image-upload";
 import type { Locale } from "@/lib/episode";
 import type { WebtoonRegion, WebtoonResult } from "@/lib/webtoon";
-import { findOutlinedLettering } from "./outlined-lettering";
+import { extendPlainLettering, findOutlinedLettering } from "./outlined-lettering";
 import { findSignLettering } from "./sign-lettering";
 
 type Box = WebtoonRegion["box"];
@@ -472,23 +472,50 @@ function cleanPatch(art: HTMLImageElement, box: Box, flatEffect = false) {
 // 외곽선이 있는 효과음은 그림 전체를 메우지 않고, 확인한 획과 테두리만 주변 그림색으로 복원한다.
 function cleanMaskedLettering(art: HTMLImageElement, box: Box, source: string, sign: boolean) {
   const pad = Math.max(8, Math.min(sign ? 18 : 32, Math.ceil(Math.min(box.width, box.height) * (sign ? .13 : .18))));
-  const x0 = Math.max(0, box.x-pad), y0 = Math.max(0, box.y-pad);
-  const w = Math.min(art.naturalWidth,box.x+box.width+pad)-x0;
+  let x0 = Math.max(0, box.x-pad), y0 = Math.max(0, box.y-pad);
+  let w = Math.min(art.naturalWidth,box.x+box.width+pad)-x0;
   const h = Math.min(art.naturalHeight,box.y+box.height+pad)-y0;
   if (w*h > 1_000_000) return null;
   const canvas = document.createElement("canvas");
   canvas.width = w; canvas.height = h;
-  const ctx = context(canvas);
+  let ctx = context(canvas);
   ctx.drawImage(art,x0,y0,w,h,0,0,w,h);
-  const pixels = ctx.getImageData(0,0,w,h);
+  let pixels = ctx.getImageData(0,0,w,h);
   const signInk = sign ? findSignLettering(pixels.data,w,h,4,source,art.naturalWidth) : null;
-  const found = sign ? signInk : findOutlinedLettering(pixels.data,w,h,4,source);
+  let found = sign ? signInk : findOutlinedLettering(pixels.data,w,h,4,source);
   if (!found) return null;
+  const seed = { x:x0+found.box.x, y:y0+found.box.y, width:found.box.width, height:found.box.height };
+  if ("darkInk" in found && found.darkInk) {
+    // 외곽선 없는 손글씨는 저장된 상자 밖으로 이어질 수 있다. 넓은 창에서 이어진 획을 확인한다.
+    const reach = Math.max(48, Math.max(seed.width, seed.height) * 2);
+    const left = Math.max(0, Math.min(x0, seed.x-reach)), top = Math.max(0, Math.min(y0, seed.y-reach));
+    const wideW = Math.min(art.naturalWidth, Math.max(x0+w, seed.x+seed.width+reach))-left;
+    const wideH = Math.min(art.naturalHeight, Math.max(y0+h, seed.y+seed.height+reach))-top;
+    if (wideW*wideH <= 1_000_000) {
+      const wide = document.createElement("canvas");
+      wide.width = wideW; wide.height = wideH;
+      const wideCtx = context(wide);
+      wideCtx.drawImage(art,left,top,wideW,wideH,0,0,wideW,wideH);
+      const widePixels = wideCtx.getImageData(0,0,wideW,wideH);
+      const mask = new Uint8Array(wideW*wideH);
+      for (let row = 0; row < h; row++) mask.set(found.mask.subarray(row*w,(row+1)*w),(row+y0-top)*wideW+x0-left);
+      const plain = extendPlainLettering(widePixels.data,wideW,wideH,4,
+        {...found, mask, box:{...found.box, x:found.box.x+x0-left, y:found.box.y+y0-top}});
+      if (!plain) return null;
+      if (plain.mask !== mask) {
+        found = plain; ctx = wideCtx; pixels = widePixels; x0 = left; y0 = top; w = wideW;
+      }
+    }
+  }
   const ink = { x:x0+found.box.x, y:y0+found.box.y, width:found.box.width, height:found.box.height };
-  const overlapW = Math.max(0, Math.min(ink.x+ink.width,box.x+box.width)-Math.max(ink.x,box.x));
-  const overlapH = Math.max(0, Math.min(ink.y+ink.height,box.y+box.height)-Math.max(ink.y,box.y));
-  const overlap = overlapW*overlapH;
-  if (overlap/(ink.width*ink.height+box.width*box.height-overlap) < .64) return null;
+  // 이어진 획까지 넓혔으면 처음 확인한 획이 상자와 맞는 것으로 충분하다.
+  const matches = (rect: Box) => {
+    const overlapW = Math.max(0, Math.min(rect.x+rect.width,box.x+box.width)-Math.max(rect.x,box.x));
+    const overlapH = Math.max(0, Math.min(rect.y+rect.height,box.y+box.height)-Math.max(rect.y,box.y));
+    const overlap = overlapW*overlapH;
+    return overlap/(rect.width*rect.height+box.width*box.height-overlap) >= .64;
+  };
+  if (!matches(ink) && !matches(seed)) return null;
   if ("darkInk" in found) {
     // JPEG로 번진 테두리 색을 복원 표본으로 쓰면 점이 남는다.
     // 확인한 상자 안에서 획에 닿은 혼합색 두 픽셀까지 함께 메운다.

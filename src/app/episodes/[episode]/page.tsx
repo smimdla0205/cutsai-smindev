@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
-import { getReviewEpisode, reviewEpisodes } from '@/lib/review-episodes';
+import { reviewEpisodes } from '@/lib/episode';
+import { getReviewEpisode } from '@/lib/review-episodes';
 import { EpisodeReview } from './episode-review';
 
 export default async function EpisodePage({ params }: { params: Promise<{ episode: string }> }) {

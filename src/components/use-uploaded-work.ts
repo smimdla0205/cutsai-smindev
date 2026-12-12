@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { localeKey, type WorkspaceModel } from "@/lib/episode";
+import { localeKey, type Term, type WorkspaceModel } from "@/lib/episode";
 import { applyEpisodeTranslation, type EpisodeTranslation } from "@/lib/episode-translations";
 import { translateImage } from "@/lib/translate-image";
 import { accessWork, emptyWork, identifyWork, type SavedWork } from "@/lib/work-library";
@@ -116,7 +116,9 @@ export function useUploadedWork(scope?: string) {
     }
   }
 
-  function saveRegion(model: WorkspaceModel, region: WebtoonRegion, asTerm: boolean, notify: (message: string) => void) {
+  // glossary 가 있으면 용어를 이 이미지 대신 그 용어 목록에 저장한다. 같은 원문은 번역에 쓰는 model.terms 에서 찾는다.
+  function saveRegion(model: WorkspaceModel, region: WebtoonRegion, asTerm: boolean, notify: (message: string) => void,
+    glossary?: { name: string; add: (term: Term) => void }) {
     const key = localeKey(model);
     if (!work.results[key]?.regions.some(item => item.id === region.id)) return false;
     const source = region.source.trim();
@@ -125,18 +127,19 @@ export function useUploadedWork(scope?: string) {
     if (!source || (!target && !candidateDecision)) { notify("원문과 번역문을 입력해 주세요."); return false; }
     const term = { locale: model.locale, source, target, note: "" };
     const sameTerm = (item: typeof term) => item.locale === term.locale && item.source === source;
-    const existing = work.terms.find(sameTerm);
+    const existing = model.terms.find(sameTerm);
     if (asTerm && existing && existing.target !== target) {
       notify("같은 원문의 표기가 있어요. 용어·인물 검수에서 수정해 주세요.");
       return false;
     }
     cancel();
+    if (asTerm && glossary && !existing) glossary.add(term);
     edit(previous => {
       const result = previous.results[key];
       if (!result) return previous;
       return {
         ...previous,
-        terms: asTerm && !previous.terms.some(sameTerm) ? [...previous.terms, term] : previous.terms,
+        terms: asTerm && !glossary && !previous.terms.some(sameTerm) ? [...previous.terms, term] : previous.terms,
         results: { ...previous.results, [key]: { ...result, printedIds: result.printedIds?.filter(id => id !== region.id),
           regions: result.regions.map(item =>
           item.id === region.id ? { ...region, source, target, userEdited:!candidateDecision,
@@ -144,7 +147,7 @@ export function useUploadedWork(scope?: string) {
       };
     });
     notify(candidateDecision ? (region.ignored ? "검수 목록에서 제외했어요." : "검수 목록에 다시 넣었어요.")
-      : asTerm ? "수정본과 작품 용어를 저장했어요." : "수정본을 저장했어요.");
+      : asTerm ? "수정본과 " + (glossary?.name ?? "작품 용어") + "를 저장했어요." : "수정본을 저장했어요.");
     return true;
   }
   return { image, work, opening, translating, error, storageFailed, generation, selectImage, cancel, translate, edit, saveRegion };

@@ -16,10 +16,17 @@ export function episodeParts(episode: number) {
   });
 }
 
+export const reviewEpisodes = [1, 2, 3, 4, 5].map(number => ({
+  number,
+  parts: episodeParts(number),
+}));
+
+// 작업실 샘플은 회차별 검수와 같은 작품의 1화다.
 export const sampleEpisode = {
+  number: 1,
   title: '나를 바꿔줘',
   episode: '최보윤 1',
-  parts: episodeParts(1).map(part => ({ ...part, value: String(part.number), label: part.number + '구간' })),
+  parts: episodeParts(1).map(part => ({ ...part, label: part.number + '구간' })),
 };
 
 export function localeKey(model: WorkspaceModel) {

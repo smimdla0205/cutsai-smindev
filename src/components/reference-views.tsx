@@ -1,7 +1,7 @@
 "use client";
 
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { Pencil, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ type ViewProps = {
 const termCell = "px-2 py-3 align-top wrap-anywhere whitespace-pre-wrap compact-terms:min-w-0 compact-terms:p-0";
 const termFieldLabel = "mb-1 hidden text-[.75rem] font-medium text-muted-foreground compact-terms:block";
 
-function TermDialog({ model, update, notify, entry }: ViewProps & { entry?: Term }) {
+function TermDialog({ model, update, notify, entry, listName }: ViewProps & { entry?: Term; listName: string }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const title = entry ? "용어 수정" : "용어 추가";
@@ -43,7 +43,7 @@ function TermDialog({ model, update, notify, entry }: ViewProps & { entry?: Term
         : [...previous.terms, value],
     }));
     setOpen(false);
-    notify("작품 용어에 저장했어요.");
+    notify(listName + "에 저장했어요.");
   }
 
   return (
@@ -81,19 +81,20 @@ function TermDialog({ model, update, notify, entry }: ViewProps & { entry?: Term
   );
 }
 
-export function TermsView(props: ViewProps) {
+export function TermsView({ title, children, ...props }: ViewProps & { title: string; children?: ReactNode }) {
   const { model } = props;
   const records = model.terms.filter(term => term.locale === model.locale);
   return (
     <div className="min-w-0">
       <Card>
         <CardHeader>
-          <CardTitle><h2>작품 용어</h2></CardTitle>
-          <CardAction><TermDialog {...props} /></CardAction>
+          <CardTitle><h2>{title}</h2></CardTitle>
+          <CardAction><TermDialog {...props} listName={title} /></CardAction>
         </CardHeader>
         <CardContent className="@container/terms">
+          {children}
           {records.length > 0 ? (
-            <table role="table" aria-label="작품 용어" className="w-full table-fixed border-collapse text-left compact-terms:block">
+            <table role="table" aria-label={title} className="w-full table-fixed border-collapse text-left compact-terms:block">
               <thead role="rowgroup" className="border-y bg-muted text-muted-foreground compact-terms:sr-only">
                 <tr role="row">
                   <th scope="col" className="w-[21%] p-2">원문</th>
@@ -117,7 +118,7 @@ export function TermsView(props: ViewProps) {
                       <span aria-hidden="true" className={termFieldLabel}>메모</span>
                       <span>{term.note || "—"}</span>
                     </td>
-                    <td role="cell" className="py-3 text-right align-top wrap-anywhere whitespace-pre-wrap compact-terms:col-start-2 compact-terms:row-start-1 compact-terms:min-w-0 compact-terms:p-0"><TermDialog {...props} entry={term} /></td>
+                    <td role="cell" className="py-3 text-right align-top wrap-anywhere whitespace-pre-wrap compact-terms:col-start-2 compact-terms:row-start-1 compact-terms:min-w-0 compact-terms:p-0"><TermDialog {...props} entry={term} listName={title} /></td>
                   </tr>
                 ))}
               </tbody>

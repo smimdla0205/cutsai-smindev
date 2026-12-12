@@ -1,5 +1,5 @@
 import type { WebtoonRegion } from '../webtoon';
-import { findOutlinedLettering } from '../outlined-lettering';
+import { extendPlainLettering, findOutlinedLettering } from '../outlined-lettering';
 
 type Box = WebtoonRegion['box'];
 type Mark = { left: number; top: number; right: number; bottom: number; ink: number };
@@ -308,7 +308,9 @@ function cropPixels(image: Image, box: Box) {
 
 function outlinedBox(image: Image, box: Box, source: string): Box | null {
   if (box.width * box.height > 1_000_000) return null;
-  const ink = findOutlinedLettering(cropPixels(image, box), box.width, box.height, 3, source)?.box;
+  const pixels = cropPixels(image, box);
+  const found = findOutlinedLettering(pixels, box.width, box.height, 3, source);
+  const ink = found && extendPlainLettering(pixels, box.width, box.height, 3, found)?.box;
   if (!ink || ink.x < 4 || ink.y < 4 || ink.x + ink.width > box.width - 4 || ink.y + ink.height > box.height - 4) return null;
   return { ...ink, x: box.x + ink.x, y: box.y + ink.y };
 }

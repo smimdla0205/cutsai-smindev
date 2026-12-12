@@ -3,8 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { WorkspaceHeading } from '@/components/workspace-shell';
-import { sampleEpisode } from '@/lib/episode';
-import { reviewEpisodes } from '@/lib/review-episodes';
+import { reviewEpisodes, sampleEpisode } from '@/lib/episode';
 
 export const metadata: Metadata = { title: '회차별 검수 · 컷사이' };
 

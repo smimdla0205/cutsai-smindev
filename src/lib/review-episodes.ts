@@ -1,12 +1,8 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { episodeParts } from './episode';
-
-export const reviewEpisodes = [1, 2, 3, 4, 5].map(number => ({
-  number,
-  parts: episodeParts(number),
-}));
+import sharp from 'sharp';
+import { reviewEpisodes } from './episode';
 
 export async function getReviewEpisode(number: number) {
   const episode = reviewEpisodes.find(item => item.number === number);
@@ -25,7 +21,9 @@ export async function getReviewEpisode(number: number) {
       url = '/review-art/' + part.file;
       bytes = await readFile(join(process.cwd(), 'public', url));
     }
-    return { ...part, url, hash: createHash('sha256').update(bytes).digest('hex') };
+    // 회차 화면이 원본을 불러오기 전에도 구간 높이를 잡아 두어야 구간 이동 위치가 어긋나지 않는다.
+    const { width, height } = await sharp(bytes).metadata();
+    return { ...part, url, width, height, hash: createHash('sha256').update(bytes).digest('hex') };
   }));
   return { ...episode, parts };
 }

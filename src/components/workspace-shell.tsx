@@ -14,10 +14,10 @@ import { countries } from '@/lib/prompt-layers';
 import { cn } from '@/lib/utils';
 
 const menu = [
-  { href: '/', label: '번역 작업실' },
+  { href: '/episodes', label: '회차별 검수' },
   { href: '/terms', label: '용어·인물 검수' },
   { href: '/prompts', label: '프롬프트 검수' },
-  { href: '/episodes', label: '회차별 검수' },
+  { href: '/', label: '번역 작업실' },
 ];
 const container = 'mx-auto w-full max-w-[1580px] px-[clamp(16px,3.5vw,60px)]';
 
@@ -25,7 +25,9 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const { search, sample, upload } = useWorkspace();
   const reading = path === '/' && (sample || !!upload.image);
-  const separateReview = !path.startsWith('/episodes') && (sample || !!upload.image);
+  // 작업 중인 원고가 있으면 회차별 검수는 새 탭에서 열어 작업 화면을 남긴다.
+  const reviewTab = !path.startsWith('/episodes') && (sample || !!upload.image)
+    ? { target: '_blank', rel: 'noopener', title: '새 탭에서 회차별 검수 열기' } : {};
   const suffix = search ? '?' + search : '';
 
   return <>
@@ -35,16 +37,14 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
     }}>본문으로 이동</a>
     <header className="border-b bg-card">
       <div className={container + ' flex min-h-[68px] items-stretch gap-[clamp(26px,5vw,80px)] workspace-narrow:block'}>
-        <Link href={'/' + suffix} aria-label="컷사이 번역 작업실"
+        <Link href="/episodes" aria-label="컷사이 회차별 검수" {...reviewTab}
           className="inline-flex items-center gap-2.5 text-2xl leading-normal font-black tracking-[-.075em] whitespace-nowrap workspace-narrow:min-h-[45px] workspace-narrow:text-[21px]">
           <i aria-hidden="true" className="relative h-7 w-[26px] -skew-x-9 rounded-[3px] bg-webtoon before:absolute before:top-[9px] before:left-0 before:h-[3px] before:w-[18px] before:-rotate-18 before:bg-foreground after:absolute after:top-[17px] after:right-0 after:h-[3px] after:w-[13px] after:-rotate-18 after:bg-foreground workspace-narrow:h-6 workspace-narrow:w-[22px]" />
           컷사이
         </Link>
         <nav aria-label="주 메뉴" className={cn('flex flex-wrap items-stretch gap-x-[clamp(16px,2.4vw,36px)] workspace-narrow:min-h-[38px]', reading && 'workspace-small:gap-x-2')}>
           {menu.map(({ href, label }) => <Link key={href} href={href === '/episodes' ? href : href + suffix}
-            target={href === '/episodes' && separateReview ? '_blank' : undefined}
-            rel={href === '/episodes' && separateReview ? 'noopener' : undefined}
-            title={href === '/episodes' && separateReview ? '새 탭에서 회차별 검수 열기' : undefined}
+            {...(href === '/episodes' ? reviewTab : {})}
             aria-current={path === href || (href === '/episodes' && path.startsWith('/episodes/')) ? 'page' : undefined}
             className="relative inline-flex items-center text-[15px] font-[620] whitespace-nowrap text-muted-foreground aria-[current=page]:font-[750] aria-[current=page]:text-foreground aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-px aria-[current=page]:after:h-1 aria-[current=page]:after:bg-webtoon workspace-narrow:min-h-[38px] workspace-narrow:text-sm">
             {label}
@@ -57,10 +57,10 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
 }
 
 export function LocaleSettings() {
-  const { model, update, upload } = useWorkspace();
+  const { model, update, cancelTranslations } = useWorkspace();
   return <div className="flex min-w-0 items-center gap-[18px] workspace-narrow:gap-1.5 workspace-small:gap-1">
     <RadioGroup aria-label="번역 언어" value={model.locale} onValueChange={(locale: Locale) => {
-      upload.cancel();
+      cancelTranslations();
       update(previous => ({ ...previous, locale }));
     }} className="flex min-w-0 flex-wrap gap-x-1 workspace-narrow:gap-x-0.5 workspace-small:gap-x-px">
       {(Object.keys(languages) as Locale[]).map(code => (
@@ -72,7 +72,7 @@ export function LocaleSettings() {
     </RadioGroup>
     {model.locale === 'en' && (
       <Select<Region> value={model.region} items={countries} onValueChange={region => {
-        upload.cancel();
+        cancelTranslations();
         update(previous => ({ ...previous, region: region ?? '' }));
       }}>
         <SelectTrigger aria-label="영어 지역"
@@ -91,14 +91,13 @@ export function LocaleSettings() {
   </div>;
 }
 
-export function SampleLoading() {
-  const { sampleUnavailable, retrySample } = useWorkspace();
-  return <section className="rounded-lg border bg-card p-8 text-muted-foreground">
-    {sampleUnavailable ? <>
+export function SampleLoading({ unavailable, retry }: { unavailable: boolean; retry: () => void }) {
+  return <div className="rounded-lg border bg-card p-8 text-muted-foreground">
+    {unavailable ? <>
       <p role="alert" className="mb-3">샘플 이미지를 열 수 없어요.</p>
-      <Button variant="outline" onClick={retrySample}>다시 열기</Button>
+      <Button variant="outline" onClick={retry}>다시 열기</Button>
     </> : <p role="status">샘플 이미지를 여는 중…</p>}
-  </section>;
+  </div>;
 }
 
 type HeadingProps = {

@@ -1,4 +1,4 @@
-type MaskedInk = { box: { x: number; y: number; width: number; height: number }; mask: Uint8Array; darkInk: boolean };
+export type MaskedInk = { box: { x: number; y: number; width: number; height: number }; mask: Uint8Array; darkInk: boolean };
 type Stroke = { x: number; y: number; w: number; h: number; count: number; core: number };
 const directions = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 
@@ -237,4 +237,121 @@ export function findOutlinedLettering(data: Uint8Array | Uint8ClampedArray, widt
   }
   if (masked < 32 || masked > size*.75 || x0 < 1 || y0 < 1 || x1 >= width-1 || y1 >= height-1) return null;
   return {box:{x:x0,y:y0,width:x1-x0+1,height:y1-y0+1},mask,darkInk:biggest.core===1};
+}
+
+// 외곽선 없는 손글씨가 흰 바탕과 회색 바탕에 걸치면, 흰 바탕 쪽 획만 외곽선처럼 보여 일부만 잡힌다.
+// 회색 바탕 위의 테두리 없는 획이 같은 줄에 있을 때만 손글씨로 보고, 같은 줄로 이어지는 글자 크기의 짙은 획을 모은다.
+// 이어진 끝을 창 안에서 다 볼 수 없으면 null 을 돌려준다.
+export function extendPlainLettering(data: Uint8Array | Uint8ClampedArray, width: number, height: number,
+  channels: 3 | 4, found: MaskedInk): MaskedInk | null {
+  if (!found.darkInk) return found;
+  const size = width * height;
+  const dark = (i: number) => Math.max(data[i*channels], data[i*channels+1], data[i*channels+2]) <= 82;
+  type Part = { x0: number; y0: number; x1: number; y1: number; start: number; end: number; seed: boolean; edge: boolean };
+  const parts: Part[] = [];
+  const label = new Uint8Array(size), queue = new Int32Array(size);
+  let tail = 0;
+  for (let start = 0; start < size; start++) {
+    if (label[start] || !dark(start)) continue;
+    const part = { x0: width, y0: height, x1: -1, y1: -1, start: tail, end: tail, seed: false, edge: false };
+    let inMask = 0;
+    label[start] = 1; queue[tail++] = start;
+    for (let i = part.start; i < tail; i++) {
+      const pos = queue[i], x = pos % width, y = (pos - x) / width;
+      part.x0 = Math.min(part.x0, x); part.x1 = Math.max(part.x1, x);
+      part.y0 = Math.min(part.y0, y); part.y1 = Math.max(part.y1, y);
+      if (found.mask[pos]) inMask++;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const nx = x + dx, ny = y + dy, next = ny * width + nx;
+        if (nx < 0 || ny < 0 || nx >= width || ny >= height || label[next] || !dark(next)) continue;
+        label[next] = 1; queue[tail++] = next;
+      }
+    }
+    part.end = tail;
+    // 확인한 획 마스크의 번진 가장자리만 닿은 그림 선은 출발점으로 삼지 않는다.
+    part.seed = inMask >= (part.end - part.start) * .5;
+    part.edge = !part.x0 || !part.y0 || part.x1 === width - 1 || part.y1 === height - 1;
+    parts.push(part);
+  }
+  const seeds = parts.filter(part => part.seed);
+  if (!seeds.length) return found;
+  const extent = (part: Part) => Math.max(part.x1 - part.x0 + 1, part.y1 - part.y0 + 1);
+  const span = Math.max(...seeds.map(extent));
+  const reach = Math.max(4, span * .6), slack = span * .25;
+  const group = { x0: Math.min(...seeds.map(p => p.x0)), y0: Math.min(...seeds.map(p => p.y0)),
+    x1: Math.max(...seeds.map(p => p.x1)), y1: Math.max(...seeds.map(p => p.y1)) };
+  // 글자 획은 종이 위에 있다. 획을 둘러싼 2px 테두리 중 밝은 화소의 비율을 잰다.
+  const paper = (part: Part) => {
+    let ring = 0, light = 0;
+    for (let y = part.y0 - 2; y <= part.y1 + 2; y++) for (let x = part.x0 - 2; x <= part.x1 + 2; x++) {
+      if (x < 0 || y < 0 || x >= width || y >= height || (x >= part.x0 && x <= part.x1 && y >= part.y0 && y <= part.y1)) continue;
+      const p = (y * width + x) * channels;
+      ring++;
+      if (Math.min(data[p], data[p+1], data[p+2]) >= 150) light++;
+    }
+    return light / ring;
+  };
+  // 획 가장자리에서 3px 안에 흰 화소가 있는 방향의 비율. 외곽선 판정과 같은 기준이다.
+  const rimmed = (part: Part) => {
+    let edges = 0, rims = 0;
+    for (let i = part.start; i < part.end; i++) {
+      const pos = queue[i], x = pos % width, y = (pos - x) / width;
+      for (const [dx, dy] of directions) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= width || ny >= height || dark(ny * width + nx)) continue;
+        edges++;
+        for (let step = 1; step <= 3; step++) {
+          const sx = x + dx * step, sy = y + dy * step;
+          if (sx < 0 || sy < 0 || sx >= width || sy >= height || dark(sy * width + sx)) break;
+          const p = (sy * width + sx) * channels;
+          if (Math.min(data[p], data[p+1], data[p+2]) >= 193) { rims++; break; }
+        }
+      }
+    }
+    return rims / edges;
+  };
+  // 흰 종이 위의 머리카락·동작 표시·말풍선 대사와 컷 테두리는 같은 줄에 있어도 손글씨의 근거로 삼지 않는다.
+  let plain = false;
+  const added: Part[] = [];
+  for (let grown = true; grown;) {
+    grown = false;
+    for (const part of parts) {
+      if (part.seed || added.includes(part) || extent(part) > span * 1.6 || part.end - part.start < 4) continue;
+      const dx = Math.max(group.x0 - part.x1 - 1, part.x0 - group.x1 - 1, 0);
+      const dy = Math.max(group.y0 - part.y1 - 1, part.y0 - group.y1 - 1, 0);
+      // 떨어진 획은 같은 행에서 옆으로 이어질 때만 더한다. 아래위로는 받침처럼 바로 붙은 획만 더한다.
+      // 효과음 위아래에 떨어져 있는 짧은 선은 움직임을 나타낸 그림일 수 있다.
+      if (dx > reach || dy > Math.max(2, span * .15)) continue;
+      const cx = (part.x0 + part.x1) / 2, cy = (part.y0 + part.y1) / 2;
+      const light = paper(part);
+      if ((dx > 0 && (dy > 0 || cy < group.y0 - slack || cy > group.y1 + slack)) ||
+          (dy > 0 && (cx < group.x0 - slack || cx > group.x1 + slack)) || light < .6) continue;
+      // 손글씨로 확인한 뒤에는 흰 바탕 쪽의 획(점 등)도 같은 글씨로 더한다.
+      if (!plain && (extent(part) < span * .4 || light < .8 || rimmed(part) >= .66)) continue;
+      plain = true;
+      // 창 끝에 걸린 획이 있거나 묶음이 지나치게 길면 효과음 전체를 확인할 수 없다.
+      if (part.edge || added.length === 24) return null;
+      added.push(part);
+      grown = true;
+      group.x0 = Math.min(group.x0, part.x0); group.x1 = Math.max(group.x1, part.x1);
+      group.y0 = Math.min(group.y0, part.y0); group.y1 = Math.max(group.y1, part.y1);
+    }
+  }
+  if (!added.length) return found;
+  // 이어진 묶음이 창 끝 가까이까지 오면 그 너머의 획을 볼 수 없다.
+  if (group.x0 < reach || group.y0 < reach || group.x1 > width - 1 - reach || group.y1 > height - 1 - reach) return null;
+  // 더한 획의 안티앨리어싱 가장자리까지 지운다.
+  const mask = found.mask.slice();
+  for (const part of added) for (let i = part.start; i < part.end; i++) {
+    const pos = queue[i], x = pos % width, y = (pos - x) / width;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      if (dx * dx + dy * dy <= 5 && x + dx >= 0 && y + dy >= 0 && x + dx < width && y + dy < height) mask[(y + dy) * width + x + dx] = 1;
+    }
+  }
+  let x0 = width, y0 = height, x1 = -1, y1 = -1;
+  for (let i = 0; i < size; i++) if (mask[i]) {
+    const x = i % width, y = (i - x) / width;
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  return { box: { x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 }, mask, darkInk: true };
 }

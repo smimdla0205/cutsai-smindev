@@ -9,58 +9,76 @@ import { openImageFile, type OpenImage } from '@/lib/open-image';
 import { countries, readPromptOverrides } from '@/lib/prompt-layers';
 
 const storageKey = 'cutsai-design-preview-v1';
+type Bundles = Record<number, EpisodeTranslation>;
 
-function useSampleWork(part: typeof sampleEpisode.parts[number] | undefined) {
+function useSampleBundles(open: boolean) {
+  const [bundles, setBundles] = useState<Bundles | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    setBundles(null);
+    setFailed(false);
+    if (!open) return;
+    const controller = new AbortController();
+    loadEpisodeTranslations(sampleEpisode.number, controller.signal).then(loaded => {
+      if (!controller.signal.aborted) setBundles(loaded);
+    }, () => {
+      if (controller.signal.aborted) return;
+      // 검수본 없이도 원본은 연다.
+      setFailed(true);
+      setBundles({});
+    });
+    return () => controller.abort();
+  }, [open, attempt]);
+
+  return { bundles, failed, retry: () => setAttempt(previous => previous + 1) };
+}
+
+function useSamplePart(part: typeof sampleEpisode.parts[number], bundles: Bundles | null) {
   const work = useUploadedWork();
   const { selectImage } = work;
-  const [failedFile, setFailedFile] = useState('');
-  const [bundleFailed, setBundleFailed] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     void selectImage(null);
-    setFailedFile('');
-    setBundleFailed(false);
-    if (!part) return;
+    setFailed(false);
+    if (!bundles) return;
     const controller = new AbortController();
-    async function load({ file, url, number }: typeof sampleEpisode.parts[number]) {
+    async function load(translations: Bundles) {
       try {
-        const [response, bundles] = await Promise.all([
-          fetch(url, { signal: controller.signal }),
-          loadEpisodeTranslations(1, controller.signal).catch((): Record<number, EpisodeTranslation> => {
-            if (!controller.signal.aborted) setBundleFailed(true);
-            return {};
-          }),
-        ]);
+        const response = await fetch(part.url, { signal: controller.signal });
         if (!response.ok) throw new Error();
         const content = await response.blob();
         if (controller.signal.aborted) return;
-        const image = await openImageFile(new File([content], file, { type: content.type }));
+        const image = await openImageFile(new File([content], part.file, { type: content.type }));
         if (controller.signal.aborted) URL.revokeObjectURL(image.url);
-        else await selectImage(image, bundles[number]);
+        else await selectImage(image, translations[part.number]);
       } catch {
-        if (!controller.signal.aborted) setFailedFile(file);
+        if (!controller.signal.aborted) setFailed(true);
       }
     }
-    void load(part);
+    void load(bundles);
     return () => controller.abort();
-  }, [part, attempt, selectImage]);
+  }, [part, bundles, attempt, selectImage]);
 
-  return {
-    ...work,
-    image: part && work.image?.name === part.file ? work.image : null,
-    unavailable: !!part && failedFile === part.file,
-    bundleFailed,
-    retry: () => setAttempt(previous => previous + 1),
-  };
+  return { ...work, part, unavailable: failed, retry: () => setAttempt(previous => previous + 1) };
 }
 
 function useWorkspaceState() {
   const params = useSearchParams();
-  const part = sampleEpisode.parts.find(item => item.value === params.get('sample'));
-  const personal = useUploadedWork();
-  const sampleWork = useSampleWork(part);
-  const upload = part ? sampleWork : personal;
+  const sample = params.get('sample') === String(sampleEpisode.number);
+  const upload = useUploadedWork();
+  const sampleBundles = useSampleBundles(sample);
+  // 메뉴를 오가도 구간별 번역 요청과 결과가 남도록 샘플 회차의 구간마다 작업을 둔다. 훅은 구간 수만큼 같은 순서로 부른다.
+  const [first, second, third, fourth] = sampleEpisode.parts;
+  const sampleParts = [
+    useSamplePart(first, sampleBundles.bundles),
+    useSamplePart(second, sampleBundles.bundles),
+    useSamplePart(third, sampleBundles.bundles),
+    useSamplePart(fourth, sampleBundles.bundles),
+  ];
   const [preferences, setPreferences] = useState<Omit<WorkspaceModel, 'terms'>>({
     locale: 'en', region: '', prompts: {},
   });
@@ -100,18 +118,23 @@ function useWorkspaceState() {
     timer.current = setTimeout(() => setMessage(''), 3200);
   }
 
-  function openSample(value: string | null) {
-    if (value === (part?.value ?? null)) return;
-    sampleWork.cancel();
+  function cancelTranslations() {
+    upload.cancel();
+    for (const part of sampleParts) part.cancel();
+  }
+
+  function openSample(open: boolean) {
+    if (open === sample) return;
+    for (const part of sampleParts) part.cancel();
     const url = new URL(window.location.href);
-    if (value) url.searchParams.set('sample', value);
+    if (open) url.searchParams.set('sample', String(sampleEpisode.number));
     else url.searchParams.delete('sample');
     window.history.replaceState(null, '', url);
   }
 
   function selectImage(image: OpenImage | null) {
-    openSample(null);
-    void personal.selectImage(image, findUploadedTranslation);
+    openSample(false);
+    void upload.selectImage(image, findUploadedTranslation);
   }
 
   function update(change: (previous: WorkspaceModel) => WorkspaceModel) {
@@ -124,10 +147,10 @@ function useWorkspaceState() {
     }
   }
 
-  return { model, sample: !!part, part, openSample, sampleUnavailable: sampleWork.unavailable,
-    retrySample: sampleWork.retry, sampleBundleFailed: sampleWork.bundleFailed,
+  return { model, sample, sampleParts, openSample, cancelTranslations,
+    sampleBundleFailed: sampleBundles.failed, retrySampleBundles: sampleBundles.retry,
     selectImage, upload, update, notify, message, search: params.toString(),
-    storageFailed: storageFailed || upload.storageFailed };
+    storageFailed: storageFailed || upload.storageFailed || (sample && sampleParts.some(part => part.storageFailed)) };
 }
 
 const WorkspaceContext = createContext<ReturnType<typeof useWorkspaceState> | null>(null);
