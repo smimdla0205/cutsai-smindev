@@ -1119,7 +1119,10 @@ const books = new WeakMap<WebtoonResult, { url: string; locale: Locale; book: Pr
 export function prepareLettering(image: OpenImage, result: WebtoonResult, locale: Locale) {
   const cached = books.get(result);
   if (cached && cached.url === image.url && cached.locale === locale) return cached.book;
-  const book = prepare(image, result, locale).catch(error => { books.delete(result); throw error; });
+  const book = prepare(image, result, locale).catch(error => {
+    if (books.get(result)?.book === book) books.delete(result);
+    throw error;
+  });
   books.set(result, { url: image.url, locale, book });
   return book;
 }

@@ -42,6 +42,7 @@ type Props = {
 type Box = WebtoonRegion["box"];
 type Draft = Partial<Pick<WebtoonRegion, "source" | "target" | "vertical">> & {
   coordinates?: Partial<Record<keyof Box, string>>;
+  placementConfirmed?: boolean;
 };
 const kindName = { speech: "대사", narration: "내레이션", sfx: "효과음", sign: "표지판", label: "화면 글자" };
 const coordinateLabels: Record<keyof Box, string> = { x: "왼쪽 (px)", y: "위 (px)", width: "너비 (px)", height: "높이 (px)" };
@@ -198,9 +199,10 @@ export function UploadedStudio({ image, result, locale, onSave, notify }: Props)
       return;
     }
     const positioned = (Object.keys(box) as (keyof Box)[]).some(key => box[key] !== selected.box[key]);
-    const manualPlacement = Boolean(positioned || (selected.manualPlacement ?? selected.reviewed));
+    const chosePosition = positioned || draft.placementConfirmed === true;
+    const manualPlacement = Boolean(chosePosition || (selected.manualPlacement ?? selected.reviewed));
     if (!onSave({ ...selected, source, target, box, vertical: draft.vertical, reviewed: true, ignored: false, candidateOnly: false,
-      userPlaced: positioned || (selected.userPlaced ?? Boolean(selected.userEdited && selected.manualPlacement)),
+      userPlaced: chosePosition || (selected.userPlaced ?? Boolean(selected.userEdited && selected.manualPlacement)),
       reviewedPaper: positioned ? undefined : selected.reviewedPaper,
       reviewedSurfaces: positioned ? undefined : selected.reviewedSurfaces,
       reviewedStrokes: positioned ? undefined : selected.reviewedStrokes, manualPlacement }, asTerm)) return;
@@ -247,8 +249,7 @@ export function UploadedStudio({ image, result, locale, onSave, notify }: Props)
         <summary className="cursor-pointer text-sm font-semibold">글자 영역 조정</summary>
         <p className="mt-2 text-xs text-muted-foreground">원본 {result.width} × {result.height}px의 왼쪽 위가 기준입니다.</p>
         {selected.needsPlacement && <Button className="mt-2" variant="outline" size="sm" onClick={() => {
-          const box = readBox(selected, draft.coordinates);
-          patch({ coordinates: { x: String(box.x), y: String(box.y), width: String(box.width), height: String(box.height) } });
+          patch({ placementConfirmed: true });
           notify("수정 저장을 누르면 이 위치를 사용해요.");
         }}>이 위치로 확정</Button>}
         <div className="mt-2 grid grid-cols-2 gap-2">
