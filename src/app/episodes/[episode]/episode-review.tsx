@@ -6,6 +6,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DownloadTranslation } from '@/components/download-translation';
 import { PartNav, partAnchor, type PartStatus } from '@/components/part-nav';
+import { ImageSkeleton, LoadingImage } from '@/components/review-image';
 import { UploadedStudio } from '@/components/uploaded-studio';
 import { useEpisodeTerms } from '@/components/use-term-list';
 import { useUploadedWork } from '@/components/use-uploaded-work';
@@ -33,7 +34,7 @@ function workId(part: Part) {
 }
 
 async function openPart(part: Part, signal: AbortSignal) {
-  const response = await fetch(part.url, { signal, cache: 'no-store' });
+  const response = await fetch(part.url, { signal, cache: 'force-cache' });
   if (!response.ok) throw new Error('구간 이미지를 불러올 수 없어요.');
   const blob = await response.blob();
   const file = new File([blob], part.file, { type: blob.type });
@@ -42,15 +43,25 @@ async function openPart(part: Part, signal: AbortSignal) {
   return openImageFile(file);
 }
 
-// 번역 전 구간은 원본을 그대로 이어 보여 준다. 원본 크기를 미리 잡아 두어 구간 이동 위치가 밀리지 않는다.
-function PartOriginal({ part, status }: { part: Part; status: string }) {
+function PartOriginal({ part, status, first }: { part: Part; status: string; first: boolean }) {
   return <section id={partAnchor(part.number)} aria-label={part.number + '구간 검수'} className={partSection}>
     <div className="mb-3 flex flex-wrap items-center gap-2">
       <h2 className="mr-auto text-xl font-bold">{part.number}구간</h2>
       <span className="text-sm text-muted-foreground">{status}</span>
     </div>
-    <img src={part.url} width={part.width} height={part.height} alt={part.number + '구간 원본'} loading="lazy" decoding="async"
-      className="mx-auto block h-auto w-full max-w-[960px] border bg-card" />
+    <LoadingImage src={part.url} width={part.width} height={part.height} alt={part.number + '구간 원본'}
+      loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : 'auto'}
+      className="mx-auto max-w-[960px] border" />
+  </section>;
+}
+
+function PartPlaceholder({ part, review, label }: { part: Part; review: boolean; label: string }) {
+  return <section id={partAnchor(part.number)} aria-label={part.number + '구간 검수'} className={partSection}>
+    <h2 className="mb-3 text-xl font-bold">{part.number}구간</h2>
+    <div className={review ? 'grid grid-cols-2 gap-2 workspace-narrow:grid-cols-1' : 'mx-auto max-w-[960px]'}>
+      <ImageSkeleton width={part.width} height={part.height} label={label} className="border" />
+      {review && <ImageSkeleton width={part.width} height={part.height} label={label} className="border workspace-narrow:hidden" />}
+    </div>
   </section>;
 }
 
@@ -83,9 +94,15 @@ function PartReview({ part, model, glossary, batchIsTranslatingPart }: {
       <h2 className="mr-auto text-xl font-bold">{part.number}구간</h2>
       {image && result && <DownloadTranslation image={image} result={result} locale={model.locale} notify={notify} />}
     </div>
-    {problem ? <div className="flex flex-wrap items-center gap-3">
-      <p role="alert" className="text-sm text-destructive">{problem}</p>
-      <Button variant="outline" onClick={() => setAttempt(n => n + 1)}>다시 열기</Button>
+    {problem ? <div className="grid grid-cols-2 gap-2 workspace-narrow:grid-cols-1">
+      <div className="border bg-muted" style={{ aspectRatio: `${part.width} / ${part.height}` }}>
+        <div className="sticky top-12 flex flex-wrap items-center gap-3 p-4">
+          <p role="alert" className="text-sm text-destructive">{problem}</p>
+          <Button variant="outline" onClick={() => setAttempt(n => n + 1)}>다시 열기</Button>
+        </div>
+      </div>
+      <div aria-hidden="true" className="border bg-muted workspace-narrow:hidden"
+        style={{ aspectRatio: `${part.width} / ${part.height}` }} />
     </div> : image && result ? <>
       {(stale || !!result.uncheckedTiles?.length) && <div className="mb-3 flex flex-wrap items-center gap-2 rounded-md bg-warning-surface p-3">
         <p className="mr-auto text-sm text-warning">{stale ? '이전 검수 기준으로 저장한 번역이에요.' :
@@ -100,8 +117,41 @@ function PartReview({ part, model, glossary, batchIsTranslatingPart }: {
       {storageFailed && <p role="alert" className="mb-3 text-sm text-destructive">수정 내용을 브라우저에 저장할 수 없어 현재 탭에만 보관해요.</p>}
       <UploadedStudio key={generation} image={image} result={result} locale={model.locale} notify={notify}
         onSave={(region, asTerm) => saveRegion(model, region, asTerm, notify, glossary)} />
-    </> : <p role="status" className="text-sm text-muted-foreground">검수 화면을 여는 중…</p>}
+    </> : <div className="grid grid-cols-2 gap-2 workspace-narrow:grid-cols-1">
+      <ImageSkeleton width={part.width} height={part.height} label="검수 이미지를 불러오는 중…" className="border" />
+      <ImageSkeleton width={part.width} height={part.height} label="번역본을 준비하는 중…" className="border workspace-narrow:hidden" />
+    </div>}
   </section>;
+}
+
+function ReviewPart({ part, first, loading, completed, status, model, glossary, batchIsTranslatingPart }: {
+  part: Part; first: boolean; loading: boolean; completed: boolean; status: string;
+  model: WorkspaceModel; glossary: Glossary; batchIsTranslatingPart: boolean;
+}) {
+  const container = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(first);
+
+  useEffect(() => {
+    if (nearby || !container.current) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setNearby(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNearby(true);
+      observer.disconnect();
+    }, { rootMargin: '1200px 0px' });
+    observer.observe(container.current);
+    return () => observer.disconnect();
+  }, [nearby]);
+
+  return <div ref={container}>
+    {loading || !nearby
+      ? <PartPlaceholder part={part} review={completed} label={loading ? '저장된 번역을 확인하는 중…' : '이미지를 준비하는 중…'} />
+      : completed ? <PartReview part={part} model={model} glossary={glossary} batchIsTranslatingPart={batchIsTranslatingPart} />
+        : <PartOriginal part={part} status={status} first={first} />}
+  </div>;
 }
 
 type SessionProps = {
@@ -248,10 +298,9 @@ function ReviewSession({ episode, language, changeLanguage }: SessionProps) {
       {loadError ? <Button variant="outline" onClick={() => setAttempt(n => n + 1)}>다시 확인</Button> : <PartNav parts={statuses} />}
       {problem && <p role="alert" className="mt-3 text-sm text-destructive">{problem.part}구간 · {problem.message}</p>}
     </div>
-    {!loadError && episode.parts.map((part, index) => completed.includes(part.number) && !loading && terms.ready
-      ? <PartReview key={part.number} part={part} model={model} glossary={terms.glossary}
-        batchIsTranslatingPart={active === part.number} />
-      : <PartOriginal key={part.number} part={part} status={statuses[index].text} />)}
+    {!loadError && episode.parts.map((part, index) => <ReviewPart key={part.number} part={part} first={index === 0}
+      loading={loading || !terms.ready} completed={completed.includes(part.number)} status={statuses[index].text}
+      model={model} glossary={terms.glossary} batchIsTranslatingPart={active === part.number} />)}
   </>;
 }
 
@@ -286,6 +335,9 @@ export function EpisodeReview({ episode, numbers }: { episode: Episode; numbers:
     </div>
     <h1 className="mb-5 mt-2 text-[clamp(26px,2.5vw,38px)] leading-tight font-[750] tracking-[-.055em]">{episode.number}화 번역 검수</h1>
     {language ? <ReviewSession key={localeKey({ ...language, prompts: {}, terms: [] })} episode={episode}
-      language={language} changeLanguage={changeLanguage} /> : <p role="status">검수 설정을 여는 중…</p>}
+      language={language} changeLanguage={changeLanguage} /> : <>
+      <p role="status">검수 설정을 여는 중…</p>
+      {episode.parts.map(part => <PartPlaceholder key={part.number} part={part} review={false} label="검수 설정을 여는 중…" />)}
+    </>}
   </div>;
 }

@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { Check, Flag, PanelRightClose, PanelRightOpen, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ImageSkeleton } from "@/components/review-image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -103,6 +104,7 @@ function CanvasPart({ book, part, side, index }: { book: LetteredBook; part: Pai
 export function UploadedStudio({ image, result, locale, onSave, notify }: Props) {
   const [book, setBook] = useState<LetteredBook | null>(null);
   const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const [open, setOpen] = useState(false);
   const [preferredView, setPreferredView] = useState<ReaderView>("compare");
   const [selectedId, setSelectedId] = useState("");
@@ -124,7 +126,7 @@ export function UploadedStudio({ image, result, locale, onSave, notify }: Props)
       if (active) setBook(next);
     }).catch(() => { if (active) setError("식자 이미지를 열 수 없어요. 원본을 다시 확인하세요."); });
     return () => { active = false; };
-  }, [image, result, locale]);
+  }, [image, result, locale, attempt]);
 
   const regions = result.regions;
   const indexes = new Map(regions.map((region, i) => [region.id, i + 1]));
@@ -298,7 +300,18 @@ export function UploadedStudio({ image, result, locale, onSave, notify }: Props)
           <div className="flex items-center justify-between px-4 py-2 font-medium">번역본 <small className="text-muted-foreground">{languages[locale]}</small></div>
         </div>}
         {!regions.length && !result.uncheckedTiles?.length && <p role="status" className="p-3 text-sm text-muted-foreground">번역할 문구를 찾지 못했어요.</p>}
-        {error ? <p role="alert" className="p-3">{error}</p> : !book ? <p role="status" className="p-3">식자 중…</p> :
+        {error || !book ?
+          <div className={view === "compare" ? "grid grid-cols-2 gap-2" : "mx-auto max-w-[960px]"}>
+            {error ? <div className="bg-muted" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
+              <div className="sticky top-12 space-y-3 p-4">
+                <p role="alert" className="text-sm">{error}</p>
+                <Button variant="outline" onClick={() => setAttempt(previous => previous + 1)}>식자 다시 준비</Button>
+              </div>
+            </div> : <ImageSkeleton width={image.width} height={image.height} label="식자 이미지를 준비하는 중…" />}
+            {view === "compare" && (error
+              ? <div aria-hidden="true" className="bg-muted" style={{ aspectRatio: `${image.width} / ${image.height}` }} />
+              : <ImageSkeleton width={image.width} height={image.height} label="번역본을 준비하는 중…" />)}
+          </div> :
           <div ref={strip} className="bg-muted">
             {book.rows.map(({ art: part }, index) => <div key={part.top} data-image-row
               className={view === "compare" ? "grid scroll-mt-2 grid-cols-2 gap-2" : "mx-auto grid w-full max-w-[960px] scroll-mt-2 grid-cols-1"}>

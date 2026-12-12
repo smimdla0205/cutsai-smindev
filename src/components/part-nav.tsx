@@ -5,7 +5,6 @@ export type PartStatus = { number: number; text: string; tone: "done" | "working
 
 export const partAnchor = (number: number) => "part-" + number;
 
-// 한 화면에 이어 붙인 회차의 구간으로 바로 이동한다.
 export function PartNav({ parts, className }: { parts: PartStatus[]; className?: string }) {
   return <nav aria-label="구간 이동" className={className}>
     <ol className="grid grid-cols-4 gap-2 workspace-small:gap-1">

@@ -163,8 +163,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     // 기존에 공유한 해시 주소는 같은 작업을 가리키는 새 경로로 연다.
     function followOldLink() {
       const { pathname, search, hash } = window.location;
-      if (pathname !== '/') return;
-      if (hash === '#studio') router.replace('/' + search);
+      if (pathname !== '/' && pathname !== '/studio') return;
+      if (hash === '#studio') router.replace('/studio' + search);
       if (hash === '#terms' || hash === '#prompts') router.replace('/' + hash.slice(1) + search);
     }
     followOldLink();

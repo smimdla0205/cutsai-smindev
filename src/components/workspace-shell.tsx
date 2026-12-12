@@ -17,16 +17,16 @@ const menu = [
   { href: '/episodes', label: '회차별 검수' },
   { href: '/terms', label: '용어·인물 검수' },
   { href: '/prompts', label: '프롬프트 검수' },
-  { href: '/', label: '번역 작업실' },
+  { href: '/studio', label: '번역 작업실' },
 ];
 const container = 'mx-auto w-full max-w-[1580px] px-[clamp(16px,3.5vw,60px)]';
 
 export function WorkspaceShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const { search, sample, upload } = useWorkspace();
-  const reading = path === '/' && (sample || !!upload.image);
+  const reading = path === '/studio' && (sample || !!upload.image);
   // 작업 중인 원고가 있으면 회차별 검수는 새 탭에서 열어 작업 화면을 남긴다.
-  const reviewTab = !path.startsWith('/episodes') && (sample || !!upload.image)
+  const reviewTab = path !== '/' && !path.startsWith('/episodes') && (sample || !!upload.image)
     ? { target: '_blank', rel: 'noopener', title: '새 탭에서 회차별 검수 열기' } : {};
   const suffix = search ? '?' + search : '';
 
@@ -45,7 +45,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
         <nav aria-label="주 메뉴" className={cn('flex flex-wrap items-stretch gap-x-[clamp(16px,2.4vw,36px)] workspace-narrow:min-h-[38px]', reading && 'workspace-small:gap-x-2')}>
           {menu.map(({ href, label }) => <Link key={href} href={href === '/episodes' ? href : href + suffix}
             {...(href === '/episodes' ? reviewTab : {})}
-            aria-current={path === href || (href === '/episodes' && path.startsWith('/episodes/')) ? 'page' : undefined}
+            aria-current={path === href || (href === '/episodes' && (path === '/' || path.startsWith('/episodes/'))) ? 'page' : undefined}
             className="relative inline-flex items-center text-[15px] font-[620] whitespace-nowrap text-muted-foreground aria-[current=page]:font-[750] aria-[current=page]:text-foreground aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-px aria-[current=page]:after:h-1 aria-[current=page]:after:bg-webtoon workspace-narrow:min-h-[38px] workspace-narrow:text-sm">
             {label}
           </Link>)}

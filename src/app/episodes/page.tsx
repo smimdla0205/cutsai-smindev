@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
+import { LoadingImage } from '@/components/review-image';
 import { WorkspaceHeading } from '@/components/workspace-shell';
 import { reviewEpisodes, sampleEpisode } from '@/lib/episode';
 
@@ -16,10 +16,11 @@ export default function ReviewEpisodesPage() {
         <span className="text-sm text-muted-foreground">{reviewEpisodes.length}개 회차</span>
       </header>
       <ul className="grid grid-cols-2 gap-x-[clamp(12px,2vw,26px)] gap-y-6 min-[960px]:grid-cols-4">
-        {reviewEpisodes.map(episode => <li key={episode.number}>
-          <Link href={`/episodes/${episode.number}`} prefetch={false}
+        {reviewEpisodes.map((episode, index) => <li key={episode.number}>
+          <Link href={`/episodes/${episode.number}`}
             className="group flex h-full flex-col rounded-md hover:text-primary focus-visible:text-primary">
-            <Image src={`/episode-previews/${episode.number}.webp`} alt="" width={600} height={410} unoptimized
+            <LoadingImage src={`/episode-previews/${episode.number}.webp`} alt="" width={600} height={410}
+              loading={index < 4 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'} retry={false}
               className="block h-auto w-full rounded-md border bg-muted group-hover:border-primary group-focus-visible:border-primary" />
             <div className="flex flex-1 items-center justify-between gap-1 pt-2.5">
               <div>

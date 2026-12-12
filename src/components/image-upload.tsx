@@ -27,7 +27,6 @@ type ViewerProps = {
   children?: ReactNode;
 };
 
-// 이미지 한 장의 번역 단추와 안내, 원본(번역 결과가 있으면 children 의 검수 화면)을 보여 준다.
 export function ImageViewer({ image, alt = "선택한 웹툰 원본", controls, actions, opening, busy, translating, errorMessage, hasResult, previousVersion, uncheckedTiles, onTranslate, onCancel, children }: ViewerProps) {
   return <>
     <div className={cn("flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-y bg-card px-3 py-1 workspace-small:px-2", !hasResult && "sticky top-0 z-10")}>
